@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Figure 1 - seed structures (3Dmol.js)</title>
+<script src="https://3Dmol.org/build/3Dmol-min.js"></script>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  #views { display: flex; gap: 0; }
+  .view { flex: none; width: 750px; height: 900px; position: relative; }
+  #status { margin: 8px 0; font-size: 13px; }
+</style>
+</head>
+<body>
+<!--
+Renders the two structure panels of Figure 1.
+
+Input : Results/superposition.json (written by Scripts/superpose_seeds.py). For each seed chain it
+        gives the residue range and the rotation R and translation t that map the deposited
+        coordinates onto the reference 1T8L:B in the display frame (x' = R x + t).
+        The coordinate files are read from the RCSB PDB (files.rcsb.org); the C-alpha coordinate
+        sums are checked against superposition.json, so a changed or wrongly parsed file stops the run.
+Output: one PNG (figure1_panels_3dmol.png) with panel a (left) and panel b (right), each 750 x 900 CSS pixels times the display
+        pixel ratio (1500 x 1800 on a Retina display), and the screen
+        positions of the labelled atoms (printed below the buttons; save them as fig1_labels.json) for
+        Scripts/make_figures.py.
+
+Use   : open this file in a browser, choose Results/superposition.json, click "Render", then
+        "Save PNG". The view is the identity orientation of the display frame, orthographic.
+-->
+<p>superposition.json: <input type="file" id="supfile" accept=".json">
+<button id="render">Render</button> <button id="save">Save PNG</button></p>
+<div id="status">waiting for superposition.json</div>
+<div id="views"><div class="view" id="va"></div><div class="view" id="vb"></div></div>
+<pre id="labels"></pre>
+<script>
+const THREE_LETTER = new Set(["ALA","ARG","ASN","ASP","CYS","GLN","GLU","GLY","HIS","ILE","LEU","LYS",
+  "MET","PHE","PRO","SER","THR","TRP","TYR","VAL","MSE"]);
+const REF = "1T8L:B";
+const COLORS = { ref: "#2166ac", seed: "#b4b4b4", helix: "#cc4538", strand: "#428cc7",
+                 loop: "#9e9e9e", sulfur: "#edbf1a", carbon: "#6b6b6b" };
+const SCALE = window.devicePixelRatio || 1;  // exported pixels per CSS pixel (2 on a Retina display: 1500 x 1800)
+let viewers = {}, figureLabels = null;
+
+function status(msg) { document.getElementById("status").textContent = msg; }
+
+// Seed residues of one chain, transformed, as PDB text with the HELIX/SHEET records of that chain.
+function buildChain(pdbText, chain, info) {
+  const lines = pdbText.split("\n");
+  const residues = [], index = new Map();
+  for (const line of lines) {
+    if (line.startsWith("ENDMDL")) break;
+    if (!(line.startsWith("ATOM") || line.startsWith("HETATM")) || line[21] !== chain) continue;
+    const resn = line.slice(17, 20), alt = line[16];
+    if (!THREE_LETTER.has(resn) || (alt !== " " && alt !== "A")) continue;
+    const key = parseInt(line.slice(22, 26)) + "|" + line[26].trim();
+    if (!index.has(key)) { index.set(key, residues.length); residues.push({ key, atoms: [], hasCA: false }); }
+    const r = residues[index.get(key)];
+    r.atoms.push(line);
+    if (line.slice(12, 16).trim() === "CA") r.hasCA = true;
+  }
+  const res = residues.filter(r => r.hasCA);
+  const k0 = info.first_residue[0] + "|" + info.first_residue[1];
+  const k1 = info.last_residue[0] + "|" + info.last_residue[1];
+  const i0 = res.findIndex(r => r.key === k0), i1 = res.findIndex(r => r.key === k1);
+  if (i0 < 0 || i1 < 0 || i1 - i0 + 1 !== info.n_residues) throw new Error(`residue range of ${chain} not found`);
+  const R = info.rotation, t = info.translation;
+  const out = [], caSum = [0, 0, 0];
+  let n = 0;
+  for (const r of res.slice(i0, i1 + 1)) {
+    for (const line of r.atoms) {
+      const x = parseFloat(line.slice(30, 38)), y = parseFloat(line.slice(38, 46)), z = parseFloat(line.slice(46, 54));
+      const p = [0, 1, 2].map(i => R[i][0] * x + R[i][1] * y + R[i][2] * z + t[i]);
+      if (line.slice(12, 16).trim() === "CA") p.forEach((v, i) => caSum[i] += v);
+      n += 1;
+      out.push("ATOM  " + String(n).padStart(5) + line.slice(11, 16) + " " + line.slice(17, 30) +
+               p.map(v => v.toFixed(3).padStart(8)).join("") + line.slice(54));
+    }
+  }
+  caSum.forEach((v, i) => {
+    if (Math.abs(v - info.ca_coordinate_sum[i]) > 0.05) throw new Error(`coordinate check failed for chain ${chain}`);
+  });
+  const ss = lines.filter(l => (l.startsWith("HELIX ") && l[19] === chain) || (l.startsWith("SHEET ") && l[21] === chain));
+  return ss.join("\n") + "\n" + out.join("\n") + "\nTER\nEND\n";
+}
+
+function makeViewer(id) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  return $3Dmol.createViewer(el, { backgroundColor: "white", antialias: true, orthographic: true });
+}
+
+// disulfide bonds from the SSBOND records (3Dmol.js bonds atoms only within residues and along the chain)
+function ssbondPairs(pdbText, chain) {
+  return pdbText.split("\n").filter(l => l.startsWith("SSBOND") && l[15] === chain && l[29] === chain)
+    .map(l => [parseInt(l.slice(17, 21)) + "|" + l[21].trim(), parseInt(l.slice(31, 35)) + "|" + l[35].trim()]);
+}
+function addDisulfides(model, pairs) {
+  const sg = model.selectedAtoms({ atom: "SG" });
+  const find = k => { const [r, ic] = k.split("|"); return sg.find(a => a.resi == parseInt(r) && (a.icode || "").trim() === ic); };
+  for (const [k1, k2] of pairs) {
+    const a = find(k1), b = find(k2);
+    if (a && b && !a.bonds.includes(b.index)) { a.bonds.push(b.index); a.bondOrder.push(1); b.bonds.push(a.index); b.bondOrder.push(1); }
+  }
+}
+
+// pixel position in the exported PNG of each selected atom
+function screenPos(v, id, model, sel) {
+  const r = document.getElementById(id).getBoundingClientRect();
+  return model.selectedAtoms(sel).map(a => {
+    const p = v.modelToScreen({ x: a.x, y: a.y, z: a.z });
+    return { resi: a.resi, resn: a.resn, atom: a.atom, x: +((p.x - r.left) * SCALE).toFixed(1), y: +((p.y - r.top) * SCALE).toFixed(1) };
+  });
+}
+
+// extent of the non-white pixels of a viewer's image, used to size the molecule in the frame
+async function extent(v) {
+  const img = new Image();
+  await new Promise(res => { img.onload = res; img.src = v.pngURI(); });
+  const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+  const ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0);
+  const d = ctx.getImageData(0, 0, c.width, c.height).data;
+  let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1;
+  for (let y = 0; y < c.height; y += 2) for (let x = 0; x < c.width; x += 2) {
+    const i = (y * c.width + x) * 4;
+    if (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  }
+  return { w: c.width, h: c.height, x0, x1, y0, y1 };
+}
+
+async function renderFigure1(sup) {
+  status("downloading coordinate files from RCSB ...");
+  const chains = Object.keys(sup.chains);
+  const texts = {};
+  for (const name of chains) {
+    const code = name.split(":")[0];
+    if (!texts[code]) texts[code] = await (await fetch(`https://files.rcsb.org/download/${code}.pdb`)).text();
+  }
+  const built = {};
+  for (const name of chains) built[name] = buildChain(texts[name.split(":")[0]], name.split(":")[1], sup.chains[name]);
+  status("rendering ...");
+  const ssColor = a => a.ss === "h" ? COLORS.helix : a.ss === "s" ? COLORS.strand : COLORS.loop;
+
+  const draw = zoom => {
+    viewers.va = makeViewer("va");
+    viewers.vb = makeViewer("vb");
+    const va = viewers.va, vb = viewers.vb, models = {};
+    // panel a: the ten seeds, reference in colour
+    for (const name of chains) {
+      models[name] = va.addModel(built[name], "pdb");
+      models[name].setStyle({}, { cartoon: { color: name === REF ? COLORS.ref : COLORS.seed,
+                                             opacity: name === REF ? 1.0 : 0.65, thickness: 0.35 } });
+    }
+    va.zoomTo(); va.zoom(zoom); va.render();
+    // panel b: the reference alone, deposited secondary structure, disulfides as sticks
+    const mb = vb.addModel(built[REF], "pdb");
+    addDisulfides(mb, ssbondPairs(texts[REF.split(":")[0]], REF.split(":")[1]));
+    mb.setStyle({}, { cartoon: { colorfunc: ssColor, thickness: 0.4 } });
+    mb.setStyle({ resn: "CYS", atom: ["CA", "CB", "SG"] },
+                { cartoon: { colorfunc: ssColor, thickness: 0.4 },
+                  stick: { radius: 0.3, colorscheme: { prop: "elem", map: { C: "#555555", S: COLORS.sulfur } } } });
+    vb.setView(va.getView());   // same view in both panels
+    vb.render();
+    return { models, mb };
+  };
+  // the molecule should fill 86% of the frame of panel a
+  draw(1);
+  const e = await extent(viewers.va);
+  const zoom = Math.min(0.86 * e.h / (e.y1 - e.y0), 0.86 * e.w / (e.x1 - e.x0));
+  const { models, mb } = draw(zoom);
+
+  figureLabels = {
+    image_size: [750 * SCALE, 900 * SCALE],
+    a: screenPos(viewers.va, "va", models[REF], { atom: "CA", resi: [0, 58] }),
+    b: screenPos(viewers.vb, "vb", mb, { or: [{ resn: "CYS", atom: "SG" }, { atom: "CA", resi: [0, 15, 58] }] }),
+    secondary_structure: Object.fromEntries(mb.selectedAtoms({ atom: "CA" }).map(a => [a.resi, a.ss])),
+    renderer: "3Dmol.js",
+    view: viewers.va.getView(),
+  };
+  document.getElementById("labels").textContent = JSON.stringify(figureLabels);
+  status("done: " + chains.length + " chains rendered, coordinate checks passed; zoom " + zoom.toFixed(3));
+  return figureLabels;
+}
+
+function combinedPNG() {
+  const W = 750 * SCALE, H = 900 * SCALE;
+  const canvas = document.createElement("canvas");
+  canvas.width = 2 * W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "white"; ctx.fillRect(0, 0, 2 * W, H);
+  return Promise.all(["va", "vb"].map((id, i) => new Promise(res => {
+    const img = new Image();
+    img.onload = () => { ctx.drawImage(img, i * W, 0, W, H); res(); };
+    img.src = viewers[id].pngURI();
+  }))).then(() => canvas.toDataURL("image/png"));
+}
+
+async function savePNG(name = "figure1_panels_3dmol.png") {
+  const uri = await combinedPNG();
+  const a = document.createElement("a");
+  a.href = uri; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+
+document.getElementById("render").onclick = async () => {
+  const f = document.getElementById("supfile").files[0];
+  if (!f) { status("choose superposition.json first"); return; }
+  try { await renderFigure1(JSON.parse(await f.text())); } catch (e) { status("error: " + e.message); }
+};
+document.getElementById("save").onclick = () => savePNG();
+</script>
+</body>
+</html>
