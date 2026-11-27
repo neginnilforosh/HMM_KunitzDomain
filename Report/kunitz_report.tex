@@ -1,0 +1,300 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+\usepackage[a4paper,top=2cm,bottom=2.2cm,left=1.8cm,right=1.8cm,columnsep=0.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.9]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\graphicspath{{../Results/Figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{titlesec}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\raggedbottom
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{dbltopnumber}{2}
+
+\pretocmd{\section}{\needspace{6\baselineskip}}{}{}
+\titleformat{\section}{\normalsize\bfseries\sffamily}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\itshape}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\newcommand{\flag}[1]{\texttt{-{}-#1}}
+\newcommand{\fname}[1]{\texttt{#1}}
+\newcommand{\Ep}[1]{10^{-#1}}
+\input{generated/versions.tex}
+
+\begin{document}
+
+\twocolumn[{%
+\begin{@twocolumnfalse}
+\begin{center}
+{\LARGE\bfseries\sffamily Building a Profile Hidden Markov Model for the\\[3pt] Kunitz-Type Protease Inhibitor Domain\par}
+\vspace{8pt}
+{\large Negin Nillforoosh\par}
+\vspace{3pt}
+{\small Department of Pharmacy and Biotechnology, Alma Mater Studiorum -- Universit\`a di Bologna\par}
+{\small MSc in Bioinformatics, Laboratory of Bioinformatics~1 -- Prof.\ Emidio Capriotti\par}
+\end{center}
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.4pt}\\[-2pt]
+{\small
+\noindent\textbf{Abstract}\\[2pt]
+\textbf{Motivation:} The Kunitz/BPTI domain is a compact protease-inhibitor fold of about 60 residues held together by three disulfide bonds. Its sequence varies widely across toxins, anticoagulants and regulatory proteins, so profile hidden Markov models (HMMs) are the usual tool for detecting it. We asked whether an HMM trained on a structure-based alignment detects the domain better than one trained on a sequence-based alignment of the same sequences.\\[2pt]
+\textbf{Results:} Ten single-domain Kunitz chains were selected from a search of the Protein Data Bank. Two HMMs were built from them, one from a PDBeFold structural alignment and one from a MUSCLE~5 alignment, and both were evaluated on UniProtKB/Swiss-Prot release 2026\_01 (211 non-redundant PF00014 positives, 574,229 negatives) with identical HMMER~3.4 searches and a 2-fold cross-validation of the E-value threshold. Both models reached a pooled Matthews correlation coefficient (MCC) of 0.9905 with full-sequence E-values (208 true positives, 1 false positive, 3 false negatives) and 0.9881 with best-domain E-values, and they classified every sequence identically. The two seed alignments differ in only two residues of one chain. When the structurally divergent tick anticoagulant peptide is added as an eleventh seed, MUSCLE misaligns it, and the structure-based model then detects more of the divergent tick Kunitz proteins at E-values of $\Ep{2}$--$\Ep{3}$ (6 against 1 of 11 at $\Ep{3}$); under the PF00014 labels these detections count as false positives. The only false positive, and six of the seven other negatives scoring within $\Ep{1}$, are tick proteins that InterPro annotates as Kunitz domains although they lack a PF00014 cross-reference. Without these 12 entries the MCC is 0.9929 with no false positive.\\[2pt]
+\textbf{Availability:} Data, scripts and results: \url{https://github.com/neginnilforosh/HMM_KunitzDomain}.\par}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{6pt}
+\end{@twocolumnfalse}
+}]
+
+\section{Introduction}
+The Kunitz-type protease inhibitor domain takes its name from bovine pancreatic trypsin inhibitor (BPTI), first isolated by Kunitz and Northrop~\cite{kunitz1936}. It is a compact $\alpha+\beta$ fold of about 60 residues held together by three disulfide bonds, Cys5--Cys55, Cys14--Cys38 and Cys30--Cys51 in BPTI numbering~\cite{deisenhofer1975,creighton1975}. Most members are reversible inhibitors of serine proteases~\cite{laskowski1980}. They occur as single domains or in multidomain proteins and act, among other roles, as anticoagulants in blood-feeding arthropods and as components of animal venoms~\cite{ranasinghe2013,fratini2022}.
+
+Because the fold is conserved while the sequence is not, the domain is usually annotated with profile HMMs, for example Pfam PF00014 (Kunitz\_BPTI)~\cite{mistry2021}, which InterPro integrates in entry IPR002223~\cite{blum2025}. HMMER~3 builds such profiles from a multiple alignment and scores database sequences with calibrated E-values~\cite{eddy2011,hmmerguide}.
+
+A profile HMM represents each consensus column of the training alignment by a match state, with position-specific emission probabilities for the 20 amino acids, and by insert and delete states whose transition probabilities describe where gaps are tolerated~\cite{eddy1998}. Every residue placed in a column is counted as an observation of the same homologous position, so alignment errors become model errors: a misaligned residue blurs the emission distribution of its column and adds spurious insertions and deletions. A structural alignment places residues in the same column only when they occupy equivalent positions in the superposed structures. Because three-dimensional structure diverges much more slowly than sequence~\cite{chothia1986}, these equivalences remain reliable at sequence identities where sequence aligners make errors, and structure-based alignments are generally more accurate than sequence-based ones~\cite{carpentier2019}. In principle, an HMM built from a structural alignment should therefore have sharper match states and gaps at the true loop positions, and detect divergent family members better.
+
+Here we build two HMMs from the same ten Kunitz domains of known structure, one from a structural and one from a sequence alignment, and compare their ability to separate Kunitz proteins from the rest of Swiss-Prot. Because both models are trained on identical sequences, the comparison isolates the effect of the alignment method.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure1_structures.pdf}
+\caption{Seed structures, rendered with 3Dmol.js. (\textbf{a})~The ten seed domains superposed on BPTI (1T8L:B, blue) over the 51 structurally equivalent C$\alpha$ atoms of each chain; the other nine chains are grey. (\textbf{b})~1T8L:B alone, coloured by the secondary structure recorded in the PDB entry, with the three disulfide bonds as sticks (sulfur yellow). The short N-terminal 3$_{10}$ helix (Pro2--Glu7) is drawn as ``other''. M15 is the P1 residue of the reactive-site loop (Lys15 in wild-type BPTI). Residue numbers follow BPTI, and both panels show the same view.}
+\label{fig:structures}
+\end{figure*}
+
+\section{Methods}
+
+\subsection{Software}
+HMMER~3.4~\cite{eddy2011,hmmerguide}, MUSCLE~5.3~\cite{edgar2022}, CD-HIT~\cdhitver~\cite{li2006,fu2012}, BLAST+~\blastver~\cite{camacho2009}, PDBeFold~\cite{krissinel2004,krissinel2005}, 3Dmol.js~\cite{rego2015} and Python~3 with NumPy~\cite{harris2020} and Matplotlib~\cite{hunter2007}. HMMER and MUSCLE were compiled from source, CD-HIT and BLAST+ were installed from Bioconda, PDBeFold was used through its web server, and Figure~\ref{fig:structures} was rendered in a web browser. Versions and commands are recorded in \fname{Results/} and \fname{Scripts/} of the repository.
+
+\subsection{Sequence datasets}
+\label{sec:datasets}
+All sequence data come from UniProtKB/Swiss-Prot release 2026\_01 (574,627 entries)~\cite{uniprot2025}.
+
+\textbf{Positives.} All 398 Swiss-Prot entries cross-referenced to Pfam PF00014 were retrieved (18 human and 380 non-human). Redundancy was reduced with CD-HIT at 90\% identity (word size 5), which kept 219 representatives. To keep the evaluation independent of the training data, these 219 sequences were compared with the 10 seed sequences of the HMMs (Section~\ref{sec:seeds}) using BLASTp ($E\le\Ep{3}$). The 8 sequences with $\ge95$\% identity to a seed were removed: SPINT1, SPINT2, BPTI (P00974), AMBP, the amyloid-beta precursor protein (APP, P05067), TFPI1, TFPI2 and the collagen VI $\alpha$3 chain. This left 211 positives. The 179 PF00014 entries removed as redundant were used in neither set.
+
+\textbf{Negatives.} All 574,229 Swiss-Prot entries without a PF00014 cross-reference. Together with the 398 PF00014 entries they cover the whole release.
+
+\textbf{Folds.} Positives and negatives were each split into two folds by alternating records. Fold~1 contains 106 positives and 287,115 negatives, and fold~2 contains 105 positives and 287,114 negatives.
+
+\subsection{Seed structures and structural alignment}
+\label{sec:seeds}
+Seed structures were taken from the Protein Data Bank~\cite{berman2000}. A search for entries annotated with Pfam PF00014, with resolution $\le3.5$\,\AA\ and a polymer entity of 45--80 residues, returned 135 entries. Their 390 polymer chains, which include the protease and antibody partners of the complexes, were clustered with CD-HIT at 90\% identity, giving 35 representatives. Thirteen representatives have 45--80 residues, and the 11 of them with six cysteines were kept as candidate seeds. The other two are 5JB4:A, an engineered BPTI variant with only two cysteines, and 2KAI:A, an 80-residue protease fragment with three.
+
+The 11 candidates were aligned with the PDBeFold multiple-alignment service~\cite{krissinel2004,krissinel2005} with default settings. In this first run, 1D0D:A, the tick anticoagulant peptide (TAP) of the soft tick \textit{Ornithodoros moubata}, was a clear outlier: its consensus RMSD was 2.71\,\AA, against 0.49--0.95\,\AA\ for every other chain, and its pairwise RMSD to the other chains was 2.71--3.17\,\AA\ (0.48--1.50\,\AA\ among the others). It was removed and the remaining ten chains were aligned again. In the second run, 51 residues of every chain are structurally equivalent (overall RMSD 0.73\,\AA, Q-score 0.58). Pairwise RMSDs are 0.38--1.17\,\AA\ and pairwise sequence identities over the equivalent positions are 33--82\%. This alignment (80 columns; chains of 54--78 residues) is the structural seed alignment. The ten seeds (Figure~\ref{fig:structures}) are BPTI with Met at the P1 position (1T8L:B), an engineered BPTI variant (1FAK:I), and Kunitz domains of human TFPI (4BQD:A, 4DTG:K), TFPI-2 (1ZR0:B), HAI-1 (1YC0:I), HAI-2 (4U32:X), bikunin (4U30:X), APP (1ZJD:B) and collagen VI $\alpha$3 (1KTH:A). The scores of both runs are in \fname{Results/pdbefold/}.
+
+For Figure~\ref{fig:structures}, each seed was superposed on 1T8L:B by least squares over the C$\alpha$ atoms of the 51 equivalent positions (\fname{superpose\_seeds.py}); the resulting RMSDs (0.44--1.17\,\AA) equal the PDBeFold pairwise values. The superposed chains were rendered with 3Dmol.js (\fname{figure1\_3dmol.html}).
+\subsection{HMM construction}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure2_seed_alignment.pdf}
+\caption{Seed alignment and HMM. (\textbf{a})~PDBeFold alignment of the ten seed chains. Structurally equivalent residues are upper case and coloured by residue class; residues that PDBeFold does not align are lower case on grey. Boxes mark the only residues that MUSCLE places differently: the first cysteine of 4U30:X and the residue after it. (\textbf{b})~Logo of the structure-based HMM (\texttt{hmmlogo}; letter height is the contribution to the relative entropy, letters below the background frequency omitted). Each of the 59 match states is drawn under the alignment column it was built from.}
+\label{fig:alignment}
+\end{figure*}
+The \textbf{structure-based HMM} was built with \texttt{hmmbuild} from the structural alignment. For the \textbf{sequence-based HMM}, the 10 seed sequences were taken ungapped from the same alignment, realigned with MUSCLE~5.3 using default parameters (79 columns), and passed to \texttt{hmmbuild}. Both models therefore use identical sequences and differ only in how the residues are aligned. \texttt{hmmbuild} was run with default settings in both cases: position-based sequence weights, entropy weighting of the effective sequence number, and consensus columns where at least half of the weighted sequences have a residue. To compare the two alignments directly, we counted the residue pairs that PDBeFold marks as structurally equivalent and that MUSCLE places in the same column.
+
+\subsection{Database search}
+\label{sec:search}
+For each fold, the positives and negatives were concatenated into one file of 287,221 (fold~1) or 287,219 (fold~2) sequences. Each file was searched with both models using the same command, \texttt{hmmsearch} \flag{max} \flag{noali} \texttt{-E 10}. \flag{max} disables the acceleration filters, and because no \texttt{-Z} value is set, E-values are calibrated to the real size of the searched fold. For every sequence we recorded the full-sequence E-value and the best one-domain E-value. Sequences not reported by \texttt{hmmsearch} were given a placeholder E-value of 10.
+
+\subsection{Evaluation}
+\label{sec:evaluation}
+A sequence was predicted to be Kunitz if its E-value was $\le$ the threshold. Twelve thresholds from $\Ep{1}$ to $\Ep{12}$ (one per decade) were tested. For each threshold we computed the confusion matrix, the true-positive rate (TPR), the precision (PPV) and the Matthews correlation coefficient~\cite{matthews1975}:
+{\small
+\begin{equation*}
+\mathrm{MCC}=\frac{TP\cdot TN-FP\cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}.
+\end{equation*}}
+MCC was the primary metric because accuracy is uninformative under strong class imbalance~\cite{chicco2020}; here there are about 2,700 negatives per positive.
+
+The HMMs are fixed by the seed set, so cross-validation concerns the decision threshold only. On each fold, the threshold with the highest MCC was selected, with ties going to the most stringent threshold, and then applied to the other fold. The pooled cross-validated result is the sum of the two test-fold confusion matrices. Full-sequence E-values are the primary score, and best-domain E-values are reported for comparison.
+
+\subsection{InterPro label check}
+\label{sec:interpro}
+The negative set is defined only by the absence of a PF00014 cross-reference, so we checked it against InterPro~\cite{blum2025}. In UniProt release 2026\_04 (retrieved on 27 November 2026), 410 reviewed entries are annotated with IPR002223 (Pancreatic trypsin inhibitor Kunitz domain, which includes PF00014) or IPR036880 (Pancreatic trypsin inhibitor Kunitz domain superfamily, defined by CATH-Gene3D and SUPERFAMILY). Twelve of them have no PF00014 cross-reference, and all 12 are in our negative folds. We recomputed the pooled confusion matrices at the cross-validated thresholds with these entries excluded and with them counted as positives. The models and thresholds were not changed.
+
+\subsection{Divergent-seed experiment}
+\label{sec:divmethods}
+To test whether the alignment method matters when the seed set contains a divergent chain, both HMMs were rebuilt from the eleven chains of the first PDBeFold run, that is, the ten seeds plus TAP (1D0D:A), the structural outlier of Section~\ref{sec:seeds} (\fname{divergent\_seed.sh}). The structure-based model was built from the run-1 PDBeFold alignment and the sequence-based model from a MUSCLE~5.3 alignment of the same eleven sequences, with the same \texttt{hmmbuild} settings. The only evaluation sequence similar to the TAP chain is TAP itself (Swiss-Prot P17726; \texttt{phmmer} E $=2.1\times\Ep{41}$, next hit $1.2\times\Ep{4}$), so P17726 was removed from the negatives. Searches and cross-validation were otherwise as in Sections~\ref{sec:search} and~\ref{sec:evaluation}. Because the cross-validated threshold depends on how the tick proteins of Section~\ref{sec:interpro} are labelled, the models were also compared at fixed thresholds.
+
+\section{Results}
+
+\subsection{Seed alignments and models}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{Figure3_MCC_vs_threshold.pdf}
+\caption{MCC as a function of the E-value threshold with full-sequence (\textbf{a}) and best-domain (\textbf{b}) E-values. Filled circles and solid lines: structure-based HMM; open squares and dashed lines: sequence-based HMM. Black: fold 1; grey: fold 2. A square around a circle means that the two models give the same value. Arrows mark the threshold selected on each fold, which is the same for both models.}
+\label{fig:mcc}
+\end{figure*}
+The two seed alignments are almost the same (Figure~\ref{fig:alignment}). MUSCLE places 2,277 of the 2,295 structurally equivalent residue pairs (99.2\%) in the same column as PDBeFold. All 18 missing pairs involve two residues of the bikunin domain (4U30:X): its first cysteine and the residue after it, which MUSCLE places one column to the left of the other nine chains. Both HMMs have 59 match states and are built from 10 sequences (Table~\ref{tab:models}). The six cysteines are the most informative positions of the structure-based model (3.49 bits each), followed by Tyr35, Tyr21, Gly12, Gly36, Gly37, Phe33, Tyr23, Phe45 and Asn43 (BPTI numbering; Figure~\ref{fig:alignment}b).
+
+The effective sequence numbers are 1.31 and 1.39, and the mean relative entropies are 0.947 and 0.948 bits per position. By default \texttt{hmmbuild} lowers the effective sequence number until the mean relative entropy reaches a target that depends only on model length, 0.946 bits for 59 positions~\cite{hmmerguide}. The effective sequence number is found by bisection to within 0.01, which explains the small excess over the target. It therefore shows how much down-weighting each alignment needed and is not a measure of model quality.
+\begin{table}[t]
+\centering
+\caption{Properties of the two profile HMMs (HMMER~3.4).}
+\label{tab:models}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Structure-based & Sequence-based\\
+\midrule
+Alignment & PDBeFold & MUSCLE 5.3\\
+Sequences & 10 PDB chains & same 10\\
+Alignment columns & 80 & 79\\
+Match states (LENG) & 59 & 59\\
+Effective sequences (EFFN) & 1.31 & 1.39\\
+Rel.\ entropy (bits/position) & 0.947 & 0.948\\
+CKSUM & 1782701264 & 2140691126\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Threshold sweep}
+Table~\ref{tab:sweep} and Figure~\ref{fig:mcc} show MCC as a function of the threshold. At $\Ep{4}$ or stricter neither model produced a false positive, so MCC declined as positives were lost, down to 8 false negatives in fold~1 and 14--15 in fold~2 at $\Ep{12}$. At $\Ep{1}$--$\Ep{3}$ both models admitted 0--4 false positives per fold. With full-sequence E-values every fold of both models peaked at $\Ep{3}$. In fold~1 both models reached MCC 1.0000 at $\Ep{3}$; for the sequence-based model $\Ep{2}$ tied and the stricter $\Ep{3}$ was selected. In fold~2, $\Ep{3}$ (one false positive, three false negatives; MCC 0.98081) was marginally ahead of the stricter thresholds that gave no false positive and four false negatives (MCC 0.98076). The two models differ only at single thresholds, and never by more than one sequence.
+
+\begin{table}[t]
+\centering
+\caption{MCC per fold with full-sequence E-values. Bold: threshold selected on that fold (maximum MCC; ties go to the stricter threshold). In fold~2, 0.9808 at $\Ep{3}$ is 0.98081 and 0.9808 at stricter thresholds is 0.98076. The complete sweep, with confusion matrices and best-domain E-values, is in \fname{threshold\_sweep.tsv}.}
+\label{tab:sweep}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Structure-based} & \multicolumn{2}{c}{Sequence-based}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Threshold & Fold 1 & Fold 2 & Fold 1 & Fold 2\\
+\midrule
+\input{generated/sweep_rows.tex}
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Cross-validated performance. The threshold is selected on one fold and applied to the other; pooled values are the sum of the two test folds (211 positives, 574,229 negatives). In the best-domain rows, thresholds are given as test fold~1 / test fold~2.}
+\label{tab:cv}
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Model & E-value & Test fold & Threshold & TP & FP & FN & TN & MCC & TPR / PPV\\
+\midrule
+Structure-based & full sequence & 1 & $\Ep{3}$ & 106 & 0 & 0 & 287,115 & 1.0000 & 1.0000 / 1.0000\\
+                &               & 2 & $\Ep{3}$ & 102 & 1 & 3 & 287,113 & 0.9808 & 0.9714 / 0.9903\\
+                &               & \textit{pooled} & & \textbf{208} & \textbf{1} & \textbf{3} & \textbf{574,228} & \textbf{0.9905} & 0.9858 / 0.9952\\
+\addlinespace
+Sequence-based  & full sequence & 1 & $\Ep{3}$ & 106 & 0 & 0 & 287,115 & 1.0000 & 1.0000 / 1.0000\\
+                &               & 2 & $\Ep{3}$ & 102 & 1 & 3 & 287,113 & 0.9808 & 0.9714 / 0.9903\\
+                &               & \textit{pooled} & & \textbf{208} & \textbf{1} & \textbf{3} & \textbf{574,228} & \textbf{0.9905} & 0.9858 / 0.9952\\
+\midrule
+Structure-based & best domain   & \textit{pooled} & $\Ep{3}$ / $\Ep{2}$ & 207 & 1 & 4 & 574,228 & 0.9881 & 0.9810 / 0.9952\\
+Sequence-based  & best domain   & \textit{pooled} & $\Ep{3}$ / $\Ep{2}$ & 207 & 1 & 4 & 574,228 & 0.9881 & 0.9810 / 0.9952\\
+\bottomrule
+\end{tabular}
+\end{table*}
+\subsection{Cross-validated performance}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{Figure4_evalue_scatter.pdf}
+\caption{Full-sequence E-values of the two models for every sequence that received a hit from at least one model, pooled over both folds, as $-\log_{10}E$ (no hit is plotted as $-1$, i.e.\ $E = 10$). (\textbf{a})~Full range; the dashed square marks the region enlarged in (\textbf{b}). Dotted lines mark the cross-validated threshold ($\Ep{3}$ on both folds) and the grey line $y = x$. Orange diamonds are the 12 negatives that InterPro annotates as Kunitz domains (Section~\ref{sec:interpro}).}
+\label{fig:scatter}
+\end{figure*}
+Applied to the opposite fold, the selected thresholds gave the results in Table~\ref{tab:cv}. The two models produced identical confusion matrices. With full-sequence E-values ($\Ep{3}$ in both directions), each model recovered all 106 positives of fold~1 without a false positive. In fold~2 each missed 3 of the 105 positives and accepted one negative, for a pooled MCC of 0.9905 (208 true positives, 1 false positive, 3 false negatives). With best-domain E-values the selected thresholds were $\Ep{2}$ on fold~1 and $\Ep{3}$ on fold~2, and both models reached a pooled MCC of 0.9881 (207 true positives, 1 false positive, 4 false negatives).
+\subsection{Per-sequence scores}
+\begin{table*}[t]
+\centering
+\caption{All sequences misclassified at a cross-validated threshold, plus the remaining negatives with full-sequence $E\le\Ep{1}$ under either model. E-values are full-sequence E-values. IPR: InterPro Kunitz annotation without PF00014 (Section~\ref{sec:interpro}). $^{*}$Savignin is misclassified only with best-domain E-values ($4.5\times\Ep{3}$ and $4.3\times\Ep{3}$; threshold $\Ep{3}$). Descriptions are the Swiss-Prot entry names.}
+\label{tab:errors}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llp{5.9cm}rcccc@{}}
+\toprule
+Label & Accession & Swiss-Prot description (organism) & Length & Fold & IPR & Structure-based & Sequence-based\\
+\midrule
+positive & A0A1Q1NL17 & Kunitz-type anticoagulant protein HA11 (\textit{Hyalomma asiaticum}) & 101 & 2 & -- & $2.8\times\Ep{2}$ & $4.1\times\Ep{2}$\\
+positive & O62247 & Kunitz-type protein bli-5 (\textit{C.~elegans}) & 202 & 2 & -- & no hit & no hit\\
+positive & D3GGZ8 & Kunitz-type protein bli-5 (\textit{Haemonchus contortus}) & 195 & 2 & -- & no hit & no hit\\
+positive & Q8WPG5$^{*}$ & Thrombin inhibitor savignin (\textit{Ornithodoros kalahariensis}) & 134 & 1 & -- & $7.2\times\Ep{4}$ & $6.6\times\Ep{4}$\\
+\addlinespace
+negative & P84555 & Kunitz-type serine protease inhibitor RsTIQ7, fragment (\textit{Rhipicephalus sanguineus}) & 29 & 2 & yes & $2.4\times\Ep{4}$ & $3.2\times\Ep{4}$\\
+negative & P56409 & Ornithodorin (\textit{Ornithodoros moubata}) & 119 & 2 & yes & $1.0\times\Ep{2}$ & $6.4\times\Ep{3}$\\
+negative & P83605 & Kunitz-type serine protease inhibitor 4, fragment (\textit{Rhipicephalus microplus}) & 25 & 1 & yes & $8.6\times\Ep{3}$ & $1.2\times\Ep{2}$\\
+negative & P0DJ63 & Kunitz-type serine protease inhibitor OMI, fragment (\textit{Oxyuranus microlepidotus}) & 17 & 1 & -- & $1.4\times\Ep{2}$ & $1.6\times\Ep{2}$\\
+negative & C0HMD5 & Haemaphysalin (\textit{Haemaphysalis longicornis}) & 162 & 1 & yes & $1.4\times\Ep{2}$ & $4.0\times\Ep{2}$\\
+negative & W6HZ31 & Kunitz-type serine protease inhibitor IrSPI (\textit{Ixodes ricinus}) & 94 & 2 & yes & $4.1\times\Ep{2}$ & $4.8\times\Ep{2}$\\
+negative & Q09JW3 & Monogrin 2 (\textit{Argas monolakensis}) & 107 & 2 & yes & $4.7\times\Ep{2}$ & $4.5\times\Ep{2}$\\
+negative & Q09JW4 & Monogrin 1 (\textit{Argas monolakensis}) & 87 & 1 & yes & $7.0\times\Ep{2}$ & $7.8\times\Ep{2}$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\centering
+\caption{Pooled cross-validated performance at the selected thresholds when the 12 negatives with an InterPro Kunitz annotation are kept as negatives (as evaluated), excluded, or counted as positives. Both models give the same values.}
+\label{tab:interpro}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l cccc c cccc c cccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Kept as negatives} && \multicolumn{4}{c}{Excluded} && \multicolumn{4}{c}{Counted as positives}\\
+\cmidrule{2-5}\cmidrule{7-10}\cmidrule{12-15}
+E-value & TP & FP & FN & MCC && TP & FP & FN & MCC && TP & FP & FN & MCC\\
+\midrule
+\input{generated/interpro_rows.tex}
+\end{tabular}
+\end{table*}
+\begin{table*}[t]
+\centering
+\caption{Ten-seed models compared with models that include TAP as an eleventh seed, at fixed full-sequence E-value thresholds (not cross-validated). Tick proteins: the 11 InterPro-annotated negatives of Section~\ref{sec:interpro} without TAP, which is excluded from the evaluation of all models. TP: true positives of 211. 11S and 11Q: structure- and sequence-based models built with TAP. Apart from the tick proteins, one negative passes $\Ep{1}$ with every model and none passes a stricter threshold. 10: ten-seed structure-based model; the ten-seed sequence-based model gives the same values except at $\Ep{2}$, where it detects two tick proteins (MCC 0.9881 with PF00014 labels). All thresholds and best-domain E-values are in \fname{threshold\_comparison.tsv}.}
+\label{tab:divergent}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}l ccc c ccc c ccc c ccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Tick proteins} && \multicolumn{3}{c}{TP} && \multicolumn{3}{c}{MCC, PF00014 labels} && \multicolumn{3}{c}{MCC, tick proteins excluded}\\
+\cmidrule{2-4}\cmidrule{6-8}\cmidrule{10-12}\cmidrule{14-16}
+Threshold & 10 & 11S & 11Q && 10 & 11S & 11Q && 10 & 11S & 11Q && 10 & 11S & 11Q\\
+\midrule
+\input{generated/divergent_rows.tex}
+\end{tabular}
+\end{table*}
+Figure~\ref{fig:scatter} compares the full-sequence E-values of the two models sequence by sequence. 240 sequences, 209 positives and 31 negatives, received a hit from both models, and their $-\log_{10}E$ values are almost identical (Pearson $r = 0.9999$; median absolute difference 0.14 log units, largest 1.29 for A0A6P8HC43). The sequence-based model gives the lower E-value for 166 of the 209 positives and the structure-based model for 41 (two ties); over all 209 the median difference is 0.11 log units in favour of the sequence-based model. No sequence changes class between the two models at the cross-validated thresholds, with either score type. Of the 574,229 negatives, 34 received a hit from the structure-based and 35 from the sequence-based model (38 from at least one), and all of them scored worse than $\Ep{3}$ except the tick fragment RsTIQ7 (P84555; $E = 2.4\times\Ep{4}$ and $3.2\times\Ep{4}$). The median positive scored $1.2\times\Ep{20}$ and $9.4\times\Ep{21}$ with the two models. The most significant positive was papilin from \textit{Drosophila melanogaster} (Q868Z9; $E = 4.8\times\Ep{183}$ and $1.9\times\Ep{183}$), in which \texttt{hmmsearch} reports 12 Kunitz-domain hits; its best single domain scores $1.1\times\Ep{17}$ with both models. The best single-domain scores overall were $2.1\times\Ep{25}$ and $1.9\times\Ep{25}$, both for the 60-residue serum basic protease inhibitor of \textit{Bos taurus} (P00975).
+\subsection{Misclassified sequences and InterPro labels}
+Table~\ref{tab:errors} lists every sequence misclassified at a cross-validated threshold, together with the other negatives that score within $\Ep{1}$; both models misclassify the same sequences. Four positives account for all false negatives. The Kunitz-type proteins bli-5 of the nematodes \textit{Caenorhabditis elegans} (O62247) and \textit{Haemonchus contortus} (D3GGZ8) receive no hit at all, and the tick anticoagulant HA11 (A0A1Q1NL17) is missed in every setting. The soft-tick thrombin inhibitor savignin (Q8WPG5) passes $\Ep{3}$ with its full-sequence E-value but not with its best-domain E-value. The only false positive is RsTIQ7 (P84555), a 29-residue fragment from the tick \textit{Rhipicephalus sanguineus}.
+
+The InterPro check explains the false positive. RsTIQ7 and six of the seven other negatives within $\Ep{1}$ carry the InterPro Kunitz superfamily annotation (IPR036880) without PF00014; the exception is P0DJ63, a 17-residue snake-venom fragment. All 12 InterPro-annotated negatives are tick proteins, and they include TAP itself (P17726), which receives no hit, like the seed candidate 1D0D:A excluded as a structural outlier. With these 12 entries excluded, both models have no false positive and a pooled MCC of 0.9929 (Table~\ref{tab:interpro}). Counted as positives, only RsTIQ7 is detected, and the pooled MCC drops to 0.9681 because the other 11 become false negatives.
+\subsection{A divergent seed}
+\label{sec:divergent}
+With TAP among the seeds, the two seed alignments differ: MUSCLE places 2,433 of the 2,640 structurally equivalent residue pairs (92.2\%) in the same column as PDBeFold, and 165 of the 207 missing pairs involve TAP. The two HMMs now differ, but only for weak hits (Table~\ref{tab:divergent}). At $\Ep{2}$ and $\Ep{3}$ the structure-based model detects 8 and 6 of the 11 tick proteins, against 5 and 1 for the sequence-based model and at most 3 and 1 for the ten-seed models. It also detects bli-5 of \textit{C.~elegans} ($E=5.7\times\Ep{4}$), which no other model passes at $\Ep{3}$, but loses savignin ($4.1\times\Ep{3}$). From $\Ep{4}$ on, at most one tick protein passes any threshold, and from $\Ep{5}$ none.
+
+Under the PF00014 labels the additional detections are false positives. At $\Ep{3}$ the structure-based model therefore has the lower MCC (0.9788 against 0.9857), and the cross-validation moves its threshold to $\Ep{6}$ and $\Ep{8}$, for a pooled MCC of 0.9784 (202 true positives, 9 false negatives) against 0.9810 for the sequence-based model (207 true positives, 4 false positives, 4 false negatives). With the tick proteins excluded, the structure-based model has the higher MCC at $\Ep{2}$ and $\Ep{3}$ (0.9976 and 0.9929, against 0.9952 and 0.9881 for the sequence-based and 0.9929 for the ten-seed models).
+
+\section{Discussion}
+Both HMMs separate Kunitz proteins from the rest of Swiss-Prot almost perfectly: the pooled cross-validated MCC is 0.9905 with full-sequence and 0.9881 with best-domain E-values. The two alignment strategies give identical predictions for every sequence at the cross-validated thresholds, and their E-values agree to within a fraction of a log unit (Figure~\ref{fig:scatter}). The reason is that the two seed alignments hardly differ: MUSCLE reproduces 99.2\% of the structurally equivalent residue pairs and misplaces only two residues of one chain (Figure~\ref{fig:alignment}). The ten seeds are closely related single-domain chains (33--82\% identity over the equivalent positions). The advantage expected for structural alignments is largest at low sequence identity~\cite{carpentier2019}, so a benchmark built on such seeds cannot show it. The divergent-seed experiment supports this explanation (Section~\ref{sec:divergent}): with TAP among the seeds, MUSCLE misaligns TAP and the structure-based model recognises more of the divergent tick proteins. The gain is confined to E-values between about $\Ep{2}$ and $\Ep{4}$, where divergent members score, and because the PF00014 labels count these proteins as negatives, MCC and the cross-validated threshold penalise the gain instead of rewarding it. In addition, with 211 positives one sequence changes TPR by about 0.5 percentage points, so small differences could not be resolved in any case.
+
+The errors are concentrated on a few atypical sequences, and most of them come from ticks. The false negatives are the nematode bli-5 proteins and the tick proteins HA11 and savignin. The only false positive and almost all high-scoring negatives are tick proteins that InterPro places in the Kunitz superfamily through its structure-based signatures (CATH-Gene3D, SUPERFAMILY), although Pfam PF00014 does not match them. These are labelling errors of the gold standard rather than model errors, and removing them leaves no false positive at all (Table~\ref{tab:interpro}). Conversely, the same 12 tick proteins show where both models are weak: 11 of them, including TAP, are not detected. TAP was also the only tick chain among the seed candidates, and it was removed as a structural outlier. Tick Kunitz-like proteins, especially those of soft ticks (\textit{Ornithodoros}, \textit{Argas}), therefore form a divergent group that neither the seed set nor PF00014 covers well. Adding TAP to the seeds already improves their detection (Section~\ref{sec:divergent}); adding more such structures, for example in a separate profile, is the most direct way to improve sensitivity.
+
+Two methodological points matter for interpreting the numbers. First, positives with $\ge95$\% identity to a seed were removed, so well-known Kunitz proteins such as BPTI, APP, TFPI1 and TFPI2 are absent from the evaluation; including them would inflate sensitivity. Second, E-values are comparable between models only if every search uses the same settings and the same database size. Here all searches used identical options on the same fold files (Section~\ref{sec:search}).
+
+The study has further limitations. Thresholds were tested only at decade steps. There is a single split into two folds, and redundancy reduction was applied to the positives but not to the negatives. The seeds were selected from one PDB search by length and cysteine count, and removing the outlier after the first PDBeFold run was a manual decision, recorded with its scores. The divergent-seed experiment adds a single chain and uses the same two folds. The InterPro annotations come from a later UniProt release (2026\_04) than the evaluation sets.
+
+\section{Conclusion}
+Profile HMMs built from ten Kunitz domains of known structure detect the Kunitz/BPTI domain in Swiss-Prot with a cross-validated MCC of about 0.99, whether the training alignment is structural or sequence-based. For these closely related seeds the two alignments are nearly identical, and so are the predictions of the two models. With one divergent structure added, the alignments differ and the structure-based model recognises more divergent Kunitz proteins, but only at weak E-values that an evaluation based on PF00014 labels counts as false positives. The only false positive is a Kunitz protein that lacks the PF00014 annotation, and the false negatives point to divergent Kunitz proteins, from nematodes and especially ticks, that the seed set does not cover.
+
+\section*{Data and code availability}
+All data, alignments, HMMs, search outputs, the complete threshold sweep and the scripts that produce every number, table and figure of this report are available at \url{https://github.com/neginnilforosh/HMM_KunitzDomain}.
+
+\input{references.tex}
+\end{document}
