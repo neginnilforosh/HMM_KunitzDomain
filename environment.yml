@@ -1,0 +1,12 @@
+name: hmm-kunitz
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.10
+  - numpy
+  - matplotlib
+  - hmmer=3.4        # hmmbuild, hmmsearch, hmmlogo
+  - muscle=5.3       # muscle -align ... -output ...
+  - cd-hit           # redundancy reduction (90% identity)
+  - blast            # BLASTp seed-similarity filter
