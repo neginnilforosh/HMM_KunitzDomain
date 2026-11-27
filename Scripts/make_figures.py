@@ -53,7 +53,8 @@ def panel_label(ax, letter, x=-0.12, y=1.04):
 
 def save(fig, out, name):
     for ext in ("pdf", "png"):
-        fig.savefig(out / f"{name}.{ext}", bbox_inches="tight", pad_inches=0.02)
+        fig.savefig(out / f"{name}.{ext}", bbox_inches="tight", pad_inches=0.02,
+                    metadata={"CreationDate": None} if ext == "pdf" else None)   # reproducible files
     plt.close(fig)
 
 
@@ -323,15 +324,18 @@ def figure4(results, interpro, out):
                    label=f"negatives with InterPro Kunitz annotation (n = {len(ipr_k)})")
         ax.scatter(pos_x, pos_y, s=11, facecolor="#2166ac", edgecolor="none", alpha=0.85, zorder=4,
                    label=f"positives (PF00014, n = {len(pos_k)})")
-        ax.set_xlim(-1.6, lim)
-        ax.set_ylim(-1.6, lim)
+        ax.set_xlim(-9 if letter == "a" else -1.6, lim)
+        ax.set_ylim(-9 if letter == "a" else -1.6, lim)
         ax.set_aspect("equal")
         ax.set_xlabel("structure-based HMM, −log$_{10}$ E")
         ax.set_ylabel("sequence-based HMM, −log$_{10}$ E")
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
         panel_label(ax, letter, x=-0.2)
-    axes[0].add_patch(Rectangle((-1.6, -1.6), 8.5 + 1.6, 8.5 + 1.6, fill=False, lw=0.6, ls="--", edgecolor="0.3"))
+    # region enlarged in panel b (drawn above the points; panel a starts at -9 so that all four edges show)
+    axes[0].add_patch(Rectangle((-1.6, -1.6), 8.5 + 1.6, 8.5 + 1.6, fill=False, lw=0.9, ls=(0, (3, 1.5)),
+                                edgecolor="black", zorder=6))
+    axes[0].text(11.5, -5.0, "b", fontsize=7, fontweight="bold", va="center", ha="left")
     # labels in the zoomed panel
     notes = {"P84555": ("RsTIQ7 (false positive)", 0.55, -1.15), "Q8WPG5": ("savignin", -1.9, 0.75),
              "A0A1Q1NL17": ("HA11", 0.45, -0.55),

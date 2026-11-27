@@ -163,8 +163,8 @@ sp|P67431|NEMR_ECOL6      -            199 structure_11         -             59
 # Version:         3.4 (Aug 2023)
 # Pipeline mode:   SEARCH
 # Query file:      Data/Processed/divergent_seed/structure_11.hmm
-# Target file:     /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/tmp/kunitz_divergent_seed/fold_1.fasta
-# Option settings: hmmsearch --tblout Results/divergent_seed/hmmsearch/structure_11_fold1.tbl --domtblout Results/divergent_seed/hmmsearch/structure_11_fold1.domtbl --noali -E 10 --max --cpu 4 Data/Processed/divergent_seed/structure_11.hmm /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/tmp/kunitz_divergent_seed/fold_1.fasta 
-# Current dir:     /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/mnt/Downloads/HMM/HMM_KunitzDomain
+# Target file:     $TMPDIR/kunitz_divergent_seed/fold_1.fasta
+# Option settings: hmmsearch --tblout Results/divergent_seed/hmmsearch/structure_11_fold1.tbl --domtblout Results/divergent_seed/hmmsearch/structure_11_fold1.domtbl --noali -E 10 --max --cpu 4 Data/Processed/divergent_seed/structure_11.hmm $TMPDIR/kunitz_divergent_seed/fold_1.fasta 
+# Current dir:     HMM_KunitzDomain
 # Date:            Fri Nov 27 12:18:21 2026
 # [ok]

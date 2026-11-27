@@ -130,6 +130,6 @@ sp|P49274|AMY_DERPT       -          structure_based      -                9.2  
 # Query file:      Data/Processed/structure_based.hmm
 # Target file:     Data/Processed/fold_1.fasta
 # Option settings: hmmsearch --tblout Results/hmmsearch/structure_based_fold1.tbl --domtblout Results/hmmsearch/structure_based_fold1.domtbl --noali -E 10 --max --cpu 4 Data/Processed/structure_based.hmm Data/Processed/fold_1.fasta 
-# Current dir:     /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/mnt/Downloads/HMM/HMM_KunitzDomain_clean
+# Current dir:     HMM_KunitzDomain
 # Date:            Fri Nov 27 07:58:54 2026
 # [ok]

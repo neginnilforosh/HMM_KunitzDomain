@@ -6,9 +6,9 @@ sp|Q51845|HAGA2_PORGN -          1D0D:A               -            0.00012   26.
 # Program:         phmmer
 # Version:         3.4 (Aug 2023)
 # Pipeline mode:   SEARCH
-# Query file:      /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/tmp/kunitz_divergent_seed/tap.fasta
+# Query file:      $TMPDIR/kunitz_divergent_seed/tap.fasta
 # Target file:     Data/Processed/fold_1.fasta
-# Option settings: phmmer --tblout Results/divergent_seed/tap_similarity_fold1.tbl --noali -E 1e-3 --max --cpu 4 /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/tmp/kunitz_divergent_seed/tap.fasta Data/Processed/fold_1.fasta 
-# Current dir:     /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/mnt/Downloads/HMM/HMM_KunitzDomain
+# Option settings: phmmer --tblout Results/divergent_seed/tap_similarity_fold1.tbl --noali -E 1e-3 --max --cpu 4 $TMPDIR/kunitz_divergent_seed/tap.fasta Data/Processed/fold_1.fasta 
+# Current dir:     HMM_KunitzDomain
 # Date:            Fri Nov 27 12:18:00 2026
 # [ok]

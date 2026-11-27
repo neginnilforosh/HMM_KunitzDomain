@@ -167,6 +167,6 @@ sp|Q86SD8|KA155_ANDAU     -             59 sequence_based       -             59
 # Query file:      Data/Processed/sequence_based.hmm
 # Target file:     Data/Processed/fold_1.fasta
 # Option settings: hmmsearch --tblout Results/hmmsearch/sequence_based_fold1.tbl --domtblout Results/hmmsearch/sequence_based_fold1.domtbl --noali -E 10 --max --cpu 4 Data/Processed/sequence_based.hmm Data/Processed/fold_1.fasta 
-# Current dir:     /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/mnt/Downloads/HMM/HMM_KunitzDomain_clean
+# Current dir:     HMM_KunitzDomain
 # Date:            Fri Nov 27 07:59:12 2026
 # [ok]

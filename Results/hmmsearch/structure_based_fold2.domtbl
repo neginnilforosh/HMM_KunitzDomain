@@ -175,6 +175,6 @@ sp|M1JMQ7|D7LC_PHLPP      -            254 structure_based      -             59
 # Query file:      Data/Processed/structure_based.hmm
 # Target file:     Data/Processed/fold_2.fasta
 # Option settings: hmmsearch --tblout Results/hmmsearch/structure_based_fold2.tbl --domtblout Results/hmmsearch/structure_based_fold2.domtbl --noali -E 10 --max --cpu 4 Data/Processed/structure_based.hmm Data/Processed/fold_2.fasta 
-# Current dir:     /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/mnt/Downloads/HMM/HMM_KunitzDomain_clean
+# Current dir:     HMM_KunitzDomain
 # Date:            Fri Nov 27 07:59:03 2026
 # [ok]

@@ -129,6 +129,6 @@ sp|A1R0C2|TRMD_BORT9      -          sequence_based       -                7.8  
 # Query file:      Data/Processed/sequence_based.hmm
 # Target file:     Data/Processed/fold_2.fasta
 # Option settings: hmmsearch --tblout Results/hmmsearch/sequence_based_fold2.tbl --domtblout Results/hmmsearch/sequence_based_fold2.domtbl --noali -E 10 --max --cpu 4 Data/Processed/sequence_based.hmm Data/Processed/fold_2.fasta 
-# Current dir:     /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/mnt/Downloads/HMM/HMM_KunitzDomain_clean
+# Current dir:     HMM_KunitzDomain
 # Date:            Fri Nov 27 07:59:21 2026
 # [ok]
