@@ -1,0 +1,13 @@
+Entry	Entry Name	Protein names	Organism	Length	InterPro	Pfam	Fragment
+W6HZ31	IRSPI_IXORI	Kunitz-type serine protease inhibitor IrSPI (IrSPI) (BPTI/Kunitz family serine protease inhibitor) (Kunitz elastase inhibitor)	Ixodes ricinus (Common tick) (Acarus ricinus)	94	IPR002223;IPR036880;IPR050098;		
+C0HMD5	HAEM_HAELO	Haemaphysalin	Haemaphysalis longicornis (Bush tick)	162	IPR036880;IPR050098;		
+C5H8E7	TICK1_RHIAP	R.appendiculatus Kunitz/BPTI-like protein (Ra-KLP) (Kunitz/BPTI-like protein) (Pancreatic trypsin inhibitor)	Rhipicephalus appendiculatus (Brown ear tick)	98	IPR036880;		
+P56409	KUNI_ORNMO	Ornithodorin (Thrombin inhibitor)	Ornithodoros moubata (Soft tick) (Argasid tick)	119	IPR036880;		
+Q09JW3	KUNP2_ARGMO	Monogrin 2 (MG2) (Monogrin 1B) (Platelet aggregation inhibitor) (PAI)	Argas monolakensis (Mono lake bird tick)	107	IPR036880;		
+Q09JW4	KUNP1_ARGMO	Monogrin 1 (MG1) (Monogrin 1A) (Platelet aggregation inhibitor) (PAI)	Argas monolakensis (Mono lake bird tick)	87	IPR036880;		
+Q8MVZ2	KUNPM_ORNKA	Savignygrin (-) (Platelet aggregation inhibitor) (PAI)	Ornithodoros kalahariensis (Tick)	82	IPR036880;		
+Q8MVZ3	KUNPP_ORNKA	Savignygrin (+) (Platelet aggregation inhibitor) (PAI)	Ornithodoros kalahariensis (Tick)	82	IPR036880;		
+P17726	TAP_ORNMO	Tick anticoagulant peptide (TAP)	Ornithodoros moubata (Soft tick) (Argasid tick)	60	IPR036880;		
+P36235	KUNPG_ORNMO	Disagregin (Antihemostatic agent) (Platelet aggregation inhibitor) (PAI)	Ornithodoros moubata (Soft tick) (Argasid tick)	60	IPR036880;		
+P83605	BMTI4_RHIMP	Kunitz-type serine protease inhibitor 4 (BmTI-4)	Rhipicephalus microplus (Cattle tick) (Boophilus microplus)	25	IPR036880;		fragment
+P84555	TIQ7_RHISA	Kunitz-type serine protease inhibitor RsTIQ7	Rhipicephalus sanguineus (Brown dog tick) (Ixodes sanguineus)	29	IPR036880;		fragment
