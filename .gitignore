@@ -1,0 +1,14 @@
+# Large or regenerated files (Scripts/prepare_datasets.sh and Scripts/run_pipeline.sh recreate them)
+Data/Raw/swissprot_notkunitz.fasta
+Data/Processed/neg_1.fasta
+Data/Processed/neg_2.fasta
+Data/Processed/fold_1.fasta
+Data/Processed/fold_2.fasta
+Data/Processed/blastdb/
+Results/class/
+Report/*.aux
+Report/*.log
+Report/*.out
+.DS_Store
+__pycache__/
+Results/divergent_seed/class/
