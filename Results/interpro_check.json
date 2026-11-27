@@ -1,0 +1,315 @@
+{
+ "interpro_entries": 12,
+ "models": {
+  "structure_based": {
+   "in_evaluation": 12,
+   "entries": [
+    {
+     "accession": "C0HMD5",
+     "entry_name": "HAEM_HAELO",
+     "fold": 1,
+     "label": 0,
+     "full_E": 0.014,
+     "best_domain_E": 1.8
+    },
+    {
+     "accession": "C5H8E7",
+     "entry_name": "TICK1_RHIAP",
+     "fold": 1,
+     "label": 0,
+     "full_E": 10.0,
+     "best_domain_E": 10.0
+    },
+    {
+     "accession": "P17726",
+     "entry_name": "TAP_ORNMO",
+     "fold": 2,
+     "label": 0,
+     "full_E": 10.0,
+     "best_domain_E": 10.0
+    },
+    {
+     "accession": "P36235",
+     "entry_name": "KUNPG_ORNMO",
+     "fold": 2,
+     "label": 0,
+     "full_E": 1.5,
+     "best_domain_E": 2.4
+    },
+    {
+     "accession": "P56409",
+     "entry_name": "KUNI_ORNMO",
+     "fold": 2,
+     "label": 0,
+     "full_E": 0.01,
+     "best_domain_E": 0.025
+    },
+    {
+     "accession": "P83605",
+     "entry_name": "BMTI4_RHIMP",
+     "fold": 1,
+     "label": 0,
+     "full_E": 0.0086,
+     "best_domain_E": 0.0086
+    },
+    {
+     "accession": "P84555",
+     "entry_name": "TIQ7_RHISA",
+     "fold": 2,
+     "label": 0,
+     "full_E": 0.00024,
+     "best_domain_E": 0.00024
+    },
+    {
+     "accession": "Q09JW3",
+     "entry_name": "KUNP2_ARGMO",
+     "fold": 2,
+     "label": 0,
+     "full_E": 0.047,
+     "best_domain_E": 0.069
+    },
+    {
+     "accession": "Q09JW4",
+     "entry_name": "KUNP1_ARGMO",
+     "fold": 1,
+     "label": 0,
+     "full_E": 0.07,
+     "best_domain_E": 0.4
+    },
+    {
+     "accession": "Q8MVZ2",
+     "entry_name": "KUNPM_ORNKA",
+     "fold": 1,
+     "label": 0,
+     "full_E": 1.5,
+     "best_domain_E": 2.6
+    },
+    {
+     "accession": "Q8MVZ3",
+     "entry_name": "KUNPP_ORNKA",
+     "fold": 2,
+     "label": 0,
+     "full_E": 0.66,
+     "best_domain_E": 1.1
+    },
+    {
+     "accession": "W6HZ31",
+     "entry_name": "IRSPI_IXORI",
+     "fold": 2,
+     "label": 0,
+     "full_E": 0.041,
+     "best_domain_E": 0.06
+    }
+   ],
+   "full_original": {
+    "TP": 208,
+    "FP": 1,
+    "FN": 3,
+    "TN": 574228,
+    "MCC": 0.9905,
+    "TPR": 0.9858,
+    "PPV": 0.9952
+   },
+   "full_relabelled": {
+    "TP": 209,
+    "FP": 0,
+    "FN": 14,
+    "TN": 574217,
+    "MCC": 0.9681,
+    "TPR": 0.9372,
+    "PPV": 1.0
+   },
+   "full_excluded": {
+    "TP": 208,
+    "FP": 0,
+    "FN": 3,
+    "TN": 574217,
+    "MCC": 0.9929,
+    "TPR": 0.9858,
+    "PPV": 1.0
+   },
+   "dom_original": {
+    "TP": 207,
+    "FP": 1,
+    "FN": 4,
+    "TN": 574228,
+    "MCC": 0.9881,
+    "TPR": 0.981,
+    "PPV": 0.9952
+   },
+   "dom_relabelled": {
+    "TP": 208,
+    "FP": 0,
+    "FN": 15,
+    "TN": 574217,
+    "MCC": 0.9658,
+    "TPR": 0.9327,
+    "PPV": 1.0
+   },
+   "dom_excluded": {
+    "TP": 207,
+    "FP": 0,
+    "FN": 4,
+    "TN": 574217,
+    "MCC": 0.9905,
+    "TPR": 0.981,
+    "PPV": 1.0
+   }
+  },
+  "sequence_based": {
+   "in_evaluation": 12,
+   "entries": [
+    {
+     "accession": "C0HMD5",
+     "entry_name": "HAEM_HAELO",
+     "fold": 1,
+     "label": 0,
+     "full_E": 0.04,
+     "best_domain_E": 2.3
+    },
+    {
+     "accession": "C5H8E7",
+     "entry_name": "TICK1_RHIAP",
+     "fold": 1,
+     "label": 0,
+     "full_E": 10.0,
+     "best_domain_E": 10.0
+    },
+    {
+     "accession": "P17726",
+     "entry_name": "TAP_ORNMO",
+     "fold": 2,
+     "label": 0,
+     "full_E": 10.0,
+     "best_domain_E": 10.0
+    },
+    {
+     "accession": "P36235",
+     "entry_name": "KUNPG_ORNMO",
+     "fold": 2,
+     "label": 0,
+     "full_E": 1.7,
+     "best_domain_E": 2.8
+    },
+    {
+     "accession": "P56409",
+     "entry_name": "KUNI_ORNMO",
+     "fold": 2,
+     "label": 0,
+     "full_E": 0.0064,
+     "best_domain_E": 0.03
+    },
+    {
+     "accession": "P83605",
+     "entry_name": "BMTI4_RHIMP",
+     "fold": 1,
+     "label": 0,
+     "full_E": 0.012,
+     "best_domain_E": 0.012
+    },
+    {
+     "accession": "P84555",
+     "entry_name": "TIQ7_RHISA",
+     "fold": 2,
+     "label": 0,
+     "full_E": 0.00032,
+     "best_domain_E": 0.00032
+    },
+    {
+     "accession": "Q09JW3",
+     "entry_name": "KUNP2_ARGMO",
+     "fold": 2,
+     "label": 0,
+     "full_E": 0.045,
+     "best_domain_E": 0.07
+    },
+    {
+     "accession": "Q09JW4",
+     "entry_name": "KUNP1_ARGMO",
+     "fold": 1,
+     "label": 0,
+     "full_E": 0.078,
+     "best_domain_E": 0.34
+    },
+    {
+     "accession": "Q8MVZ2",
+     "entry_name": "KUNPM_ORNKA",
+     "fold": 1,
+     "label": 0,
+     "full_E": 2.0,
+     "best_domain_E": 3.8
+    },
+    {
+     "accession": "Q8MVZ3",
+     "entry_name": "KUNPP_ORNKA",
+     "fold": 2,
+     "label": 0,
+     "full_E": 1.4,
+     "best_domain_E": 2.6
+    },
+    {
+     "accession": "W6HZ31",
+     "entry_name": "IRSPI_IXORI",
+     "fold": 2,
+     "label": 0,
+     "full_E": 0.048,
+     "best_domain_E": 0.064
+    }
+   ],
+   "full_original": {
+    "TP": 208,
+    "FP": 1,
+    "FN": 3,
+    "TN": 574228,
+    "MCC": 0.9905,
+    "TPR": 0.9858,
+    "PPV": 0.9952
+   },
+   "full_relabelled": {
+    "TP": 209,
+    "FP": 0,
+    "FN": 14,
+    "TN": 574217,
+    "MCC": 0.9681,
+    "TPR": 0.9372,
+    "PPV": 1.0
+   },
+   "full_excluded": {
+    "TP": 208,
+    "FP": 0,
+    "FN": 3,
+    "TN": 574217,
+    "MCC": 0.9929,
+    "TPR": 0.9858,
+    "PPV": 1.0
+   },
+   "dom_original": {
+    "TP": 207,
+    "FP": 1,
+    "FN": 4,
+    "TN": 574228,
+    "MCC": 0.9881,
+    "TPR": 0.981,
+    "PPV": 0.9952
+   },
+   "dom_relabelled": {
+    "TP": 208,
+    "FP": 0,
+    "FN": 15,
+    "TN": 574217,
+    "MCC": 0.9658,
+    "TPR": 0.9327,
+    "PPV": 1.0
+   },
+   "dom_excluded": {
+    "TP": 207,
+    "FP": 0,
+    "FN": 4,
+    "TN": 574217,
+    "MCC": 0.9905,
+    "TPR": 0.981,
+    "PPV": 1.0
+   }
+  }
+ }
+}

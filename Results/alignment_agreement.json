@@ -1,0 +1,9 @@
+{
+ "n_sequences": 10,
+ "structurally_equivalent_columns_all_chains": 51,
+ "equivalent_pairs": 2295,
+ "equivalent_pairs_reproduced_by_muscle": 2277,
+ "fraction_reproduced": 0.9922,
+ "all_pdbefold_pairs": 2521,
+ "all_pairs_reproduced_by_muscle": 2466
+}

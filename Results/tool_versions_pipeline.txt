@@ -1,0 +1,5 @@
+run_pipeline.sh, 2026-11-27 07:58 UTC, Linux aarch64
+hmmbuild:  HMMER 3.4 (Aug 2023); http://hmmer.org/
+hmmsearch: HMMER 3.4 (Aug 2023); http://hmmer.org/
+muscle:    muscle 5.3.linux64 [29aa067]
+python:    Python 3.10.12, numpy 2.2.6, matplotlib 3.10.9

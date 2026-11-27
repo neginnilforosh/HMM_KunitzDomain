@@ -1,0 +1,14 @@
+#                                                                --- full sequence ---- --- best 1 domain ---- --- domain number estimation ----
+# target name         accession  query name           accession    E-value  score  bias   E-value  score  bias   exp reg clu  ov env dom rep inc description of target
+# ------------------- ---------- -------------------- ---------- --------- ------ ----- --------- ------ -----   --- --- --- --- --- --- --- --- ---------------------
+sp|P17726|TAP_ORNMO   -          1D0D:A               -            2.1e-41  143.1   8.4   2.3e-41  142.9   8.4   1.0   1   0   0   1   1   1   1 Tick anticoagulant peptide OS=Ornithodoros moubata OX=6938 PE=1 SV=1
+#
+# Program:         phmmer
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/tmp/kunitz_divergent_seed/tap.fasta
+# Target file:     Data/Processed/fold_2.fasta
+# Option settings: phmmer --tblout Results/divergent_seed/tap_similarity_fold2.tbl --noali -E 1e-3 --max --cpu 4 /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/tmp/kunitz_divergent_seed/tap.fasta Data/Processed/fold_2.fasta 
+# Current dir:     /sessions/rcw-01gkg9y864ksjvrv6gt4mzdu/mnt/Downloads/HMM/HMM_KunitzDomain
+# Date:            Fri Nov 27 12:18:11 2026
+# [ok]

@@ -1,0 +1,1471 @@
+{
+ "excluded_from_evaluation": [
+  "P17726"
+ ],
+ "interpro_negatives": [
+  "C0HMD5",
+  "C5H8E7",
+  "P36235",
+  "P56409",
+  "P83605",
+  "P84555",
+  "Q09JW3",
+  "Q09JW4",
+  "Q8MVZ2",
+  "Q8MVZ3",
+  "W6HZ31"
+ ],
+ "alignment": {
+  "n_sequences": 11,
+  "structurally_equivalent_columns_all_chains": 48,
+  "equivalent_pairs": 2640,
+  "equivalent_pairs_reproduced_by_muscle": 2433,
+  "fraction_reproduced": 0.9216,
+  "all_pdbefold_pairs": 3039,
+  "all_pairs_reproduced_by_muscle": 2777,
+  "equivalent_pairs_checked": 2640,
+  "missing_pairs_per_chain": {
+   "4BQD:A": 21,
+   "1ZJD:B": 28,
+   "4U30:X": 46,
+   "4U32:X": 28,
+   "1YC0:I": 21,
+   "1ZR0:B": 21,
+   "1D0D:A": 165,
+   "4DTG:K": 21,
+   "1T8L:B": 21,
+   "1KTH:A": 21,
+   "1FAK:I": 21
+  }
+ },
+ "tap_similarity_phmmer": [
+  {
+   "target": "sp|Q51845|HAGA2_PORGN",
+   "fold": 1,
+   "E": 0.00012,
+   "bits": 26.6
+  },
+  {
+   "target": "sp|P17726|TAP_ORNMO",
+   "fold": 2,
+   "E": 2.1e-41,
+   "bits": 143.1
+  }
+ ],
+ "cross_validation": {
+  "structure_11": {
+   "full": {
+    "threshold_test_fold1": 1e-06,
+    "threshold_test_fold2": 1e-08,
+    "TP": 202,
+    "FP": 0,
+    "FN": 9,
+    "MCC": 0.9784329139537766
+   },
+   "dom": {
+    "threshold_test_fold1": 0.1,
+    "threshold_test_fold2": 0.01,
+    "TP": 210,
+    "FP": 8,
+    "FN": 1,
+    "MCC": 0.979143596569155
+   }
+  },
+  "sequence_11": {
+   "full": {
+    "threshold_test_fold1": 1e-06,
+    "threshold_test_fold2": 0.01,
+    "TP": 207,
+    "FP": 4,
+    "FN": 4,
+    "MCC": 0.9810356881542537
+   },
+   "dom": {
+    "threshold_test_fold1": 0.1,
+    "threshold_test_fold2": 0.01,
+    "TP": 209,
+    "FP": 8,
+    "FN": 2,
+    "MCC": 0.9767228592011515
+   }
+  }
+ },
+ "fixed_thresholds": [
+  {
+   "evalue": "full",
+   "threshold": 0.1,
+   "models": {
+    "structure_based": {
+     "TP": 209,
+     "FN": 2,
+     "ipr_detected": 7,
+     "ipr_total": 11,
+     "FP_other": 1,
+     "MCC_pf00014": 0.9767,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9841
+    },
+    "sequence_based": {
+     "TP": 209,
+     "FN": 2,
+     "ipr_detected": 7,
+     "ipr_total": 11,
+     "FP_other": 1,
+     "MCC_pf00014": 0.9767,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9841
+    },
+    "structure_11": {
+     "TP": 211,
+     "FN": 0,
+     "ipr_detected": 9,
+     "ipr_total": 11,
+     "FP_other": 1,
+     "MCC_pf00014": 0.9771,
+     "MCC_ipr_excluded": 0.9976,
+     "MCC_ipr_positive": 0.9932
+    },
+    "sequence_11": {
+     "TP": 211,
+     "FN": 0,
+     "ipr_detected": 9,
+     "ipr_total": 11,
+     "FP_other": 1,
+     "MCC_pf00014": 0.9771,
+     "MCC_ipr_excluded": 0.9976,
+     "MCC_ipr_positive": 0.9932
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 0.01,
+   "models": {
+    "structure_based": {
+     "TP": 208,
+     "FN": 3,
+     "ipr_detected": 3,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9858,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9749
+    },
+    "sequence_based": {
+     "TP": 208,
+     "FN": 3,
+     "ipr_detected": 2,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9881,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9726
+    },
+    "structure_11": {
+     "TP": 210,
+     "FN": 1,
+     "ipr_detected": 8,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9791,
+     "MCC_ipr_excluded": 0.9976,
+     "MCC_ipr_positive": 0.9909
+    },
+    "sequence_11": {
+     "TP": 209,
+     "FN": 2,
+     "ipr_detected": 5,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9835,
+     "MCC_ipr_excluded": 0.9952,
+     "MCC_ipr_positive": 0.9818
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 0.001,
+   "models": {
+    "structure_based": {
+     "TP": 208,
+     "FN": 3,
+     "ipr_detected": 1,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9905,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9703
+    },
+    "sequence_based": {
+     "TP": 208,
+     "FN": 3,
+     "ipr_detected": 1,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9905,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9703
+    },
+    "structure_11": {
+     "TP": 208,
+     "FN": 3,
+     "ipr_detected": 6,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9788,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9818
+    },
+    "sequence_11": {
+     "TP": 206,
+     "FN": 5,
+     "ipr_detected": 1,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9881,
+     "MCC_ipr_positive": 0.9656
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 0.0001,
+   "models": {
+    "structure_based": {
+     "TP": 206,
+     "FN": 5,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9881,
+     "MCC_ipr_excluded": 0.9881,
+     "MCC_ipr_positive": 0.9633
+    },
+    "sequence_based": {
+     "TP": 206,
+     "FN": 5,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9881,
+     "MCC_ipr_excluded": 0.9881,
+     "MCC_ipr_positive": 0.9633
+    },
+    "structure_11": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 1,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9633
+    },
+    "sequence_11": {
+     "TP": 206,
+     "FN": 5,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9881,
+     "MCC_ipr_excluded": 0.9881,
+     "MCC_ipr_positive": 0.9633
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 1e-05,
+   "models": {
+    "structure_based": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    },
+    "sequence_based": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    },
+    "structure_11": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    },
+    "sequence_11": {
+     "TP": 206,
+     "FN": 5,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9881,
+     "MCC_ipr_excluded": 0.9881,
+     "MCC_ipr_positive": 0.9633
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 1e-06,
+   "models": {
+    "structure_based": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    },
+    "sequence_based": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    },
+    "structure_11": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    },
+    "sequence_11": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 1e-07,
+   "models": {
+    "structure_based": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    },
+    "sequence_based": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    },
+    "structure_11": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    },
+    "sequence_11": {
+     "TP": 203,
+     "FN": 8,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9809,
+     "MCC_ipr_excluded": 0.9809,
+     "MCC_ipr_positive": 0.9562
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 1e-08,
+   "models": {
+    "structure_based": {
+     "TP": 203,
+     "FN": 8,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9809,
+     "MCC_ipr_excluded": 0.9809,
+     "MCC_ipr_positive": 0.9562
+    },
+    "sequence_based": {
+     "TP": 203,
+     "FN": 8,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9809,
+     "MCC_ipr_excluded": 0.9809,
+     "MCC_ipr_positive": 0.9562
+    },
+    "structure_11": {
+     "TP": 202,
+     "FN": 9,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9784,
+     "MCC_ipr_excluded": 0.9784,
+     "MCC_ipr_positive": 0.9539
+    },
+    "sequence_11": {
+     "TP": 201,
+     "FN": 10,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.976,
+     "MCC_ipr_excluded": 0.976,
+     "MCC_ipr_positive": 0.9515
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 1e-09,
+   "models": {
+    "structure_based": {
+     "TP": 201,
+     "FN": 10,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.976,
+     "MCC_ipr_excluded": 0.976,
+     "MCC_ipr_positive": 0.9515
+    },
+    "sequence_based": {
+     "TP": 201,
+     "FN": 10,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.976,
+     "MCC_ipr_excluded": 0.976,
+     "MCC_ipr_positive": 0.9515
+    },
+    "structure_11": {
+     "TP": 200,
+     "FN": 11,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9736,
+     "MCC_ipr_excluded": 0.9736,
+     "MCC_ipr_positive": 0.9491
+    },
+    "sequence_11": {
+     "TP": 199,
+     "FN": 12,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9711,
+     "MCC_ipr_excluded": 0.9711,
+     "MCC_ipr_positive": 0.9468
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 1e-10,
+   "models": {
+    "structure_based": {
+     "TP": 199,
+     "FN": 12,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9711,
+     "MCC_ipr_excluded": 0.9711,
+     "MCC_ipr_positive": 0.9468
+    },
+    "sequence_based": {
+     "TP": 199,
+     "FN": 12,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9711,
+     "MCC_ipr_excluded": 0.9711,
+     "MCC_ipr_positive": 0.9468
+    },
+    "structure_11": {
+     "TP": 196,
+     "FN": 15,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9638,
+     "MCC_ipr_excluded": 0.9638,
+     "MCC_ipr_positive": 0.9396
+    },
+    "sequence_11": {
+     "TP": 195,
+     "FN": 16,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9613,
+     "MCC_ipr_excluded": 0.9613,
+     "MCC_ipr_positive": 0.9372
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 1e-11,
+   "models": {
+    "structure_based": {
+     "TP": 192,
+     "FN": 19,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9539,
+     "MCC_ipr_excluded": 0.9539,
+     "MCC_ipr_positive": 0.93
+    },
+    "sequence_based": {
+     "TP": 191,
+     "FN": 20,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9514,
+     "MCC_ipr_excluded": 0.9514,
+     "MCC_ipr_positive": 0.9275
+    },
+    "structure_11": {
+     "TP": 188,
+     "FN": 23,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9439,
+     "MCC_ipr_excluded": 0.9439,
+     "MCC_ipr_positive": 0.9202
+    },
+    "sequence_11": {
+     "TP": 192,
+     "FN": 19,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9539,
+     "MCC_ipr_excluded": 0.9539,
+     "MCC_ipr_positive": 0.93
+    }
+   }
+  },
+  {
+   "evalue": "full",
+   "threshold": 1e-12,
+   "models": {
+    "structure_based": {
+     "TP": 189,
+     "FN": 22,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9464,
+     "MCC_ipr_excluded": 0.9464,
+     "MCC_ipr_positive": 0.9227
+    },
+    "sequence_based": {
+     "TP": 188,
+     "FN": 23,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9439,
+     "MCC_ipr_excluded": 0.9439,
+     "MCC_ipr_positive": 0.9202
+    },
+    "structure_11": {
+     "TP": 186,
+     "FN": 25,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9389,
+     "MCC_ipr_excluded": 0.9389,
+     "MCC_ipr_positive": 0.9153
+    },
+    "sequence_11": {
+     "TP": 188,
+     "FN": 23,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9439,
+     "MCC_ipr_excluded": 0.9439,
+     "MCC_ipr_positive": 0.9202
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 0.1,
+   "models": {
+    "structure_based": {
+     "TP": 209,
+     "FN": 2,
+     "ipr_detected": 5,
+     "ipr_total": 11,
+     "FP_other": 1,
+     "MCC_pf00014": 0.9813,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9795
+    },
+    "sequence_based": {
+     "TP": 209,
+     "FN": 2,
+     "ipr_detected": 5,
+     "ipr_total": 11,
+     "FP_other": 1,
+     "MCC_pf00014": 0.9813,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9795
+    },
+    "structure_11": {
+     "TP": 211,
+     "FN": 0,
+     "ipr_detected": 8,
+     "ipr_total": 11,
+     "FP_other": 1,
+     "MCC_pf00014": 0.9793,
+     "MCC_ipr_excluded": 0.9976,
+     "MCC_ipr_positive": 0.991
+    },
+    "sequence_11": {
+     "TP": 211,
+     "FN": 0,
+     "ipr_detected": 8,
+     "ipr_total": 11,
+     "FP_other": 1,
+     "MCC_pf00014": 0.9793,
+     "MCC_ipr_excluded": 0.9976,
+     "MCC_ipr_positive": 0.991
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 0.01,
+   "models": {
+    "structure_based": {
+     "TP": 208,
+     "FN": 3,
+     "ipr_detected": 2,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9881,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9726
+    },
+    "sequence_based": {
+     "TP": 208,
+     "FN": 3,
+     "ipr_detected": 1,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9905,
+     "MCC_ipr_excluded": 0.9929,
+     "MCC_ipr_positive": 0.9703
+    },
+    "structure_11": {
+     "TP": 210,
+     "FN": 1,
+     "ipr_detected": 6,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9837,
+     "MCC_ipr_excluded": 0.9976,
+     "MCC_ipr_positive": 0.9864
+    },
+    "sequence_11": {
+     "TP": 209,
+     "FN": 2,
+     "ipr_detected": 5,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9835,
+     "MCC_ipr_excluded": 0.9952,
+     "MCC_ipr_positive": 0.9818
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 0.001,
+   "models": {
+    "structure_based": {
+     "TP": 207,
+     "FN": 4,
+     "ipr_detected": 1,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9881,
+     "MCC_ipr_excluded": 0.9905,
+     "MCC_ipr_positive": 0.9679
+    },
+    "sequence_based": {
+     "TP": 207,
+     "FN": 4,
+     "ipr_detected": 1,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9881,
+     "MCC_ipr_excluded": 0.9905,
+     "MCC_ipr_positive": 0.9679
+    },
+    "structure_11": {
+     "TP": 207,
+     "FN": 4,
+     "ipr_detected": 5,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9787,
+     "MCC_ipr_excluded": 0.9905,
+     "MCC_ipr_positive": 0.9772
+    },
+    "sequence_11": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 1,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9633
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 0.0001,
+   "models": {
+    "structure_based": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    },
+    "sequence_based": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    },
+    "structure_11": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 1,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9809,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9609
+    },
+    "sequence_11": {
+     "TP": 205,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9857,
+     "MCC_ipr_excluded": 0.9857,
+     "MCC_ipr_positive": 0.9609
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 1e-05,
+   "models": {
+    "structure_based": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    },
+    "sequence_based": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    },
+    "structure_11": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    },
+    "sequence_11": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 1e-06,
+   "models": {
+    "structure_based": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    },
+    "sequence_based": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    },
+    "structure_11": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    },
+    "sequence_11": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 1e-07,
+   "models": {
+    "structure_based": {
+     "TP": 203,
+     "FN": 8,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9809,
+     "MCC_ipr_excluded": 0.9809,
+     "MCC_ipr_positive": 0.9562
+    },
+    "sequence_based": {
+     "TP": 204,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9833,
+     "MCC_ipr_excluded": 0.9833,
+     "MCC_ipr_positive": 0.9586
+    },
+    "structure_11": {
+     "TP": 203,
+     "FN": 8,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9809,
+     "MCC_ipr_excluded": 0.9809,
+     "MCC_ipr_positive": 0.9562
+    },
+    "sequence_11": {
+     "TP": 201,
+     "FN": 10,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.976,
+     "MCC_ipr_excluded": 0.976,
+     "MCC_ipr_positive": 0.9515
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 1e-08,
+   "models": {
+    "structure_based": {
+     "TP": 201,
+     "FN": 10,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.976,
+     "MCC_ipr_excluded": 0.976,
+     "MCC_ipr_positive": 0.9515
+    },
+    "sequence_based": {
+     "TP": 201,
+     "FN": 10,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.976,
+     "MCC_ipr_excluded": 0.976,
+     "MCC_ipr_positive": 0.9515
+    },
+    "structure_11": {
+     "TP": 200,
+     "FN": 11,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9736,
+     "MCC_ipr_excluded": 0.9736,
+     "MCC_ipr_positive": 0.9491
+    },
+    "sequence_11": {
+     "TP": 199,
+     "FN": 12,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9711,
+     "MCC_ipr_excluded": 0.9711,
+     "MCC_ipr_positive": 0.9468
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 1e-09,
+   "models": {
+    "structure_based": {
+     "TP": 197,
+     "FN": 14,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9662,
+     "MCC_ipr_excluded": 0.9662,
+     "MCC_ipr_positive": 0.942
+    },
+    "sequence_based": {
+     "TP": 196,
+     "FN": 15,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9638,
+     "MCC_ipr_excluded": 0.9638,
+     "MCC_ipr_positive": 0.9396
+    },
+    "structure_11": {
+     "TP": 197,
+     "FN": 14,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9662,
+     "MCC_ipr_excluded": 0.9662,
+     "MCC_ipr_positive": 0.942
+    },
+    "sequence_11": {
+     "TP": 195,
+     "FN": 16,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9613,
+     "MCC_ipr_excluded": 0.9613,
+     "MCC_ipr_positive": 0.9372
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 1e-10,
+   "models": {
+    "structure_based": {
+     "TP": 195,
+     "FN": 16,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9613,
+     "MCC_ipr_excluded": 0.9613,
+     "MCC_ipr_positive": 0.9372
+    },
+    "sequence_based": {
+     "TP": 193,
+     "FN": 18,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9564,
+     "MCC_ipr_excluded": 0.9564,
+     "MCC_ipr_positive": 0.9324
+    },
+    "structure_11": {
+     "TP": 192,
+     "FN": 19,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9539,
+     "MCC_ipr_excluded": 0.9539,
+     "MCC_ipr_positive": 0.93
+    },
+    "sequence_11": {
+     "TP": 192,
+     "FN": 19,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9539,
+     "MCC_ipr_excluded": 0.9539,
+     "MCC_ipr_positive": 0.93
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 1e-11,
+   "models": {
+    "structure_based": {
+     "TP": 189,
+     "FN": 22,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9464,
+     "MCC_ipr_excluded": 0.9464,
+     "MCC_ipr_positive": 0.9227
+    },
+    "sequence_based": {
+     "TP": 189,
+     "FN": 22,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9464,
+     "MCC_ipr_excluded": 0.9464,
+     "MCC_ipr_positive": 0.9227
+    },
+    "structure_11": {
+     "TP": 184,
+     "FN": 27,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9338,
+     "MCC_ipr_excluded": 0.9338,
+     "MCC_ipr_positive": 0.9104
+    },
+    "sequence_11": {
+     "TP": 185,
+     "FN": 26,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9363,
+     "MCC_ipr_excluded": 0.9363,
+     "MCC_ipr_positive": 0.9128
+    }
+   }
+  },
+  {
+   "evalue": "dom",
+   "threshold": 1e-12,
+   "models": {
+    "structure_based": {
+     "TP": 185,
+     "FN": 26,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9363,
+     "MCC_ipr_excluded": 0.9363,
+     "MCC_ipr_positive": 0.9128
+    },
+    "sequence_based": {
+     "TP": 185,
+     "FN": 26,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9363,
+     "MCC_ipr_excluded": 0.9363,
+     "MCC_ipr_positive": 0.9128
+    },
+    "structure_11": {
+     "TP": 178,
+     "FN": 33,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9185,
+     "MCC_ipr_excluded": 0.9185,
+     "MCC_ipr_positive": 0.8954
+    },
+    "sequence_11": {
+     "TP": 182,
+     "FN": 29,
+     "ipr_detected": 0,
+     "ipr_total": 11,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9287,
+     "MCC_ipr_excluded": 0.9287,
+     "MCC_ipr_positive": 0.9054
+    }
+   }
+  }
+ ],
+ "evalues_full_dom": {
+  "A0A1Q1NL17": {
+   "structure_based": [
+    0.028,
+    0.054
+   ],
+   "sequence_based": [
+    0.041,
+    0.083
+   ],
+   "structure_11": [
+    0.0046,
+    0.0071
+   ],
+   "sequence_11": [
+    0.025,
+    0.046
+   ]
+  },
+  "O62247": {
+   "structure_based": [
+    10.0,
+    10.0
+   ],
+   "sequence_based": [
+    10.0,
+    10.0
+   ],
+   "structure_11": [
+    0.00057,
+    0.00057
+   ],
+   "sequence_11": [
+    0.002,
+    0.002
+   ]
+  },
+  "D3GGZ8": {
+   "structure_based": [
+    10.0,
+    10.0
+   ],
+   "sequence_based": [
+    10.0,
+    10.0
+   ],
+   "structure_11": [
+    0.037,
+    0.037
+   ],
+   "sequence_11": [
+    0.037,
+    0.037
+   ]
+  },
+  "Q8WPG5": {
+   "structure_based": [
+    0.00072,
+    0.0045
+   ],
+   "sequence_based": [
+    0.00066,
+    0.0043
+   ],
+   "structure_11": [
+    0.0041,
+    0.0041
+   ],
+   "sequence_11": [
+    0.0047,
+    0.0055
+   ]
+  },
+  "C0HMD5": {
+   "structure_based": [
+    0.014,
+    1.8
+   ],
+   "sequence_based": [
+    0.04,
+    2.3
+   ],
+   "structure_11": [
+    0.00026,
+    0.38
+   ],
+   "sequence_11": [
+    0.018,
+    0.77
+   ]
+  },
+  "C5H8E7": {
+   "structure_based": [
+    10.0,
+    10.0
+   ],
+   "sequence_based": [
+    10.0,
+    10.0
+   ],
+   "structure_11": [
+    10.0,
+    10.0
+   ],
+   "sequence_11": [
+    10.0,
+    10.0
+   ]
+  },
+  "P36235": {
+   "structure_based": [
+    1.5,
+    2.4
+   ],
+   "sequence_based": [
+    1.7,
+    2.8
+   ],
+   "structure_11": [
+    0.0045,
+    0.0058
+   ],
+   "sequence_11": [
+    0.031,
+    0.045
+   ]
+  },
+  "P56409": {
+   "structure_based": [
+    0.01,
+    0.025
+   ],
+   "sequence_based": [
+    0.0064,
+    0.03
+   ],
+   "structure_11": [
+    0.0065,
+    0.013
+   ],
+   "sequence_11": [
+    0.0066,
+    0.0066
+   ]
+  },
+  "P83605": {
+   "structure_based": [
+    0.0086,
+    0.0086
+   ],
+   "sequence_based": [
+    0.012,
+    0.012
+   ],
+   "structure_11": [
+    0.022,
+    0.022
+   ],
+   "sequence_11": [
+    0.04,
+    0.041
+   ]
+  },
+  "P84555": {
+   "structure_based": [
+    0.00024,
+    0.00024
+   ],
+   "sequence_based": [
+    0.00032,
+    0.00032
+   ],
+   "structure_11": [
+    0.00044,
+    0.00044
+   ],
+   "sequence_11": [
+    0.0018,
+    0.0018
+   ]
+  },
+  "Q09JW3": {
+   "structure_based": [
+    0.047,
+    0.069
+   ],
+   "sequence_based": [
+    0.045,
+    0.07
+   ],
+   "structure_11": [
+    0.00036,
+    0.00052
+   ],
+   "sequence_11": [
+    0.0005,
+    0.00076
+   ]
+  },
+  "Q09JW4": {
+   "structure_based": [
+    0.07,
+    0.4
+   ],
+   "sequence_based": [
+    0.078,
+    0.34
+   ],
+   "structure_11": [
+    0.00031,
+    0.00072
+   ],
+   "sequence_11": [
+    0.0017,
+    0.0017
+   ]
+  },
+  "Q8MVZ2": {
+   "structure_based": [
+    1.5,
+    2.6
+   ],
+   "sequence_based": [
+    2.0,
+    3.8
+   ],
+   "structure_11": [
+    0.00011,
+    0.00014
+   ],
+   "sequence_11": [
+    0.012,
+    0.019
+   ]
+  },
+  "Q8MVZ3": {
+   "structure_based": [
+    0.66,
+    1.1
+   ],
+   "sequence_based": [
+    1.4,
+    2.6
+   ],
+   "structure_11": [
+    1.8e-05,
+    2.4e-05
+   ],
+   "sequence_11": [
+    0.0024,
+    0.0039
+   ]
+  },
+  "W6HZ31": {
+   "structure_based": [
+    0.041,
+    0.06
+   ],
+   "sequence_based": [
+    0.048,
+    0.064
+   ],
+   "structure_11": [
+    0.2,
+    0.3
+   ],
+   "sequence_11": [
+    0.25,
+    0.36
+   ]
+  }
+ }
+}
