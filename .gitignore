@@ -5,10 +5,13 @@ Data/Processed/neg_2.fasta
 Data/Processed/fold_1.fasta
 Data/Processed/fold_2.fasta
 Data/Processed/blastdb/
+Data/Processed/swissprot_notkunitz_nofrag.fasta
+Data/Processed/swissprot_nofrag.fasta
 Results/class/
 Report/*.aux
 Report/*.log
 Report/*.out
+Report/*.toc
 .DS_Store
 __pycache__/
 Results/divergent_seed/class/
