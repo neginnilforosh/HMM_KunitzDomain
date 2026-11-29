@@ -1,0 +1,7 @@
+kunitz_lineage.tsv
+  Source : https://rest.uniprot.org/uniprotkb/stream (format=tsv)
+  Query  : (reviewed:true) AND ((xref:pfam-PF00014) OR (xref:interpro-IPR002223) OR (xref:interpro-IPR036880) OR accession:A1R0C2 OR accession:A2QRA0 OR accession:C0HMD5 OR accession:M1JMQ7 OR accession:P09759 OR accession:P0DJ63 OR accession:P0DM47 OR accession:P0DV02 OR accession:P0DV07 OR accession:P15399 OR accession:P17726 OR accession:P19618 OR accession:P21850 OR accession:P28693 OR accession:P29323 OR accession:P36235 OR accession:P40500 OR accession:P49274 OR accession:P54762 OR accession:P54763 OR accession:P56409 OR accession:P67430 OR accession:P67431 OR accession:P71089 OR accession:P78746 OR accession:P83603 OR accession:P83604 OR accession:P83605 OR accession:P84554 OR accession:P84555 OR accession:P84556 OR accession:P85039 OR accession:P85040 OR accession:Q07494 OR accession:Q09JW3 OR accession:Q09JW4 OR accession:Q0P8J7 OR accession:Q1ZXI3 OR accession:Q51845 OR accession:Q867F4 OR accession:Q86SD8 OR accession:Q875I9 OR accession:Q8CBF3 OR accession:Q8MVZ2 OR accession:Q8MVZ3 OR accession:Q90344 OR accession:Q91571 OR accession:Q91736 OR accession:Q99MG7 OR accession:Q9DC50 OR accession:Q9XRX5 OR accession:W6HZ31)
+  Fields : accession,id,protein_name,organism_name,organism_id,lineage,length,fragment,xref_pfam,xref_interpro,ft_domain
+  Release: 2026_04 (header X-UniProt-Release), retrieved 29 November 2026
+  Result : 451 entries
+  SHA-256: d5b70599d446920d0d732125aad7c1aac206b54bec3baeefe0b132e0b19b570b

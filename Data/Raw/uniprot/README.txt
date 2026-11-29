@@ -12,5 +12,7 @@ interpro_kunitz_without_PF00014.tsv
   Result : 12 entries (the same query without "NOT (xref:pfam-PF00014)" returns 410 entries)
   SHA-256: 5344ae5a94469eac76e0d0f344732a0a3e993791b245470f9e6016516f2402ac
 
+Two of the 12 entries (P83605, P84555) are fragments and are not in the evaluation sets, which
+contain no fragments; the other 10 are in the negative folds.
 The evaluation sets come from release 2026_01. Used only for the label check in
 Scripts/interpro_check.py; the evaluation itself is not changed.
