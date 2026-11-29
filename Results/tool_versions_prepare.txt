@@ -1,7 +1,5 @@
-Programs used by Scripts/prepare_datasets.sh (CD-HIT and BLAST+ outputs in Data/Processed were
-produced with the author's conda environment MP25_env). Versions read from its package records
-(/opt/anaconda3/envs/MP25_env/conda-meta) on 27 November 2026:
-cd-hit: CD-HIT version 4.8.1 (bioconda osx-64, build h24b48ac_13)
-blastp: 2.16.0+ (bioconda blast 2.16.0, osx-64, build h53185c9_5)
-The Python steps of the script (select_seeds.py, pdbefold_to_seeds.py, split_datasets.py) and the
-seed filter (awk) were rerun on 27 November 2026 and reproduce the stored outputs.
+prepare_datasets.sh, 2026-11-29 03:07 EET, Darwin arm64
+cd-hit:      CD-HIT version 4.8.1 (built on Apr 24 2025) 
+blastp:      blastp: 2.17.0+
+makeblastdb: makeblastdb: 2.17.0+
+python:      Python 3.11.18

@@ -1,14 +1,13 @@
-#                                                                --- full sequence ---- --- best 1 domain ---- --- domain number estimation ----
-# target name         accession  query name           accession    E-value  score  bias   E-value  score  bias   exp reg clu  ov env dom rep inc description of target
-# ------------------- ---------- -------------------- ---------- --------- ------ ----- --------- ------ -----   --- --- --- --- --- --- --- --- ---------------------
-sp|Q51845|HAGA2_PORGN -          1D0D:A               -            0.00012   26.6   7.3     1e+03    4.7   0.0   7.4   5   0   0   5   5   5   5 Hemagglutinin A OS=Porphyromonas gingivalis OX=837 GN=hagA PE=3 SV=1
+#                                                               --- full sequence ---- --- best 1 domain ---- --- domain number estimation ----
+# target name        accession  query name           accession    E-value  score  bias   E-value  score  bias   exp reg clu  ov env dom rep inc description of target
+#------------------- ---------- -------------------- ---------- --------- ------ ----- --------- ------ -----   --- --- --- --- --- --- --- --- ---------------------
 #
 # Program:         phmmer
 # Version:         3.4 (Aug 2023)
 # Pipeline mode:   SEARCH
-# Query file:      $TMPDIR/kunitz_divergent_seed/tap.fasta
+# Query file:      /tmp/kunitz_divergent_seed/tap.fasta
 # Target file:     Data/Processed/fold_1.fasta
-# Option settings: phmmer --tblout Results/divergent_seed/tap_similarity_fold1.tbl --noali -E 1e-3 --max --cpu 4 $TMPDIR/kunitz_divergent_seed/tap.fasta Data/Processed/fold_1.fasta 
-# Current dir:     HMM_KunitzDomain
-# Date:            Fri Nov 27 12:18:00 2026
+# Option settings: phmmer --tblout Results/divergent_seed/tap_similarity_fold1.tbl --noali -E 1e-3 --max --cpu 2 /tmp/kunitz_divergent_seed/tap.fasta Data/Processed/fold_1.fasta 
+# Current dir:     /home/claude/work/run
+# Date:            Sun Nov 29 03:02:19 2026
 # [ok]

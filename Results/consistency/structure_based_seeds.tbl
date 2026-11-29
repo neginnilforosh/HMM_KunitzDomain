@@ -1,0 +1,23 @@
+#                                                               --- full sequence ---- --- best 1 domain ---- --- domain number estimation ----
+# target name        accession  query name           accession    E-value  score  bias   E-value  score  bias   exp reg clu  ov env dom rep inc description of target
+#------------------- ---------- -------------------- ---------- --------- ------ ----- --------- ------ -----   --- --- --- --- --- --- --- --- ---------------------
+1KTH:A               -          structure_based      -            8.3e-27   97.7   6.0   8.8e-27   97.6   6.0   1.0   1   0   0   1   1   1   1 -
+1ZR0:B               -          structure_based      -            1.7e-26   96.7   5.6   1.8e-26   96.6   5.6   1.0   1   0   0   1   1   1   1 -
+4BQD:A               -          structure_based      -            3.2e-26   95.8   7.4   3.7e-26   95.6   7.4   1.1   1   0   0   1   1   1   1 -
+4U32:X               -          structure_based      -            4.4e-26   95.3   4.7   4.8e-26   95.2   4.7   1.0   1   0   0   1   1   1   1 -
+1T8L:B               -          structure_based      -            7.7e-26   94.6   4.3   8.1e-26   94.5   4.3   1.0   1   0   0   1   1   1   1 -
+4DTG:K               -          structure_based      -            1.1e-25   94.1  10.0   1.2e-25   94.0  10.0   1.0   1   0   0   1   1   1   1 -
+1ZJD:B               -          structure_based      -            1.5e-25   93.7   7.2   1.6e-25   93.6   7.2   1.0   1   0   0   1   1   1   1 -
+1FAK:I               -          structure_based      -            2.2e-25   93.2   5.2   2.3e-25   93.1   5.2   1.0   1   0   0   1   1   1   1 -
+1YC0:I               -          structure_based      -            6.3e-25   91.7   5.7     7e-25   91.5   5.7   1.0   1   0   0   1   1   1   1 -
+4U30:X               -          structure_based      -            6.3e-21   78.9   5.7   6.6e-21   78.8   5.7   1.0   1   0   0   1   1   1   1 -
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      Data/Processed/structure_based.hmm
+# Target file:     Data/Processed/kunitz_seeds.fasta
+# Option settings: hmmsearch --tblout Results/consistency/structure_based_seeds.tbl --domtblout Results/consistency/structure_based_seeds.domtbl --noali -E 10 --max -Z 565361 Data/Processed/structure_based.hmm Data/Processed/kunitz_seeds.fasta 
+# Current dir:     /home/claude/work/run
+# Date:            Sun Nov 29 02:58:57 2026
+# [ok]

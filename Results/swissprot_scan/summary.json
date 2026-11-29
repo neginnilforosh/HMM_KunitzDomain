@@ -1,0 +1,633 @@
+{
+ "database": {
+  "sequences": 565361,
+  "pf00014": 368
+ },
+ "models": {
+  "structure_based": {
+   "hits_E10": 376,
+   "predicted": 364,
+   "predicted_pf00014": 364,
+   "predicted_other": [],
+   "pf00014_missed": [
+    {
+     "accession": "A0A1Q1NL17",
+     "entry": "HA11_HYAAI",
+     "protein": "Kunitz-type anticoagulant protein HA11",
+     "organism": "Hyalomma asiaticum",
+     "taxid": "266040",
+     "full_E": 0.054
+    },
+    {
+     "accession": "D3GGZ8",
+     "entry": "BLI5_HAECO",
+     "protein": "Kunitz-type protein bli-5",
+     "organism": "Haemonchus contortus",
+     "taxid": "6289",
+     "full_E": null
+    },
+    {
+     "accession": "O62247",
+     "entry": "BLI5_CAEEL",
+     "protein": "Kunitz-type protein bli-5",
+     "organism": "Caenorhabditis elegans",
+     "taxid": "6239",
+     "full_E": null
+    },
+    {
+     "accession": "Q8WPG5",
+     "entry": "KUNI_ORNKA",
+     "protein": "Thrombin inhibitor savignin",
+     "organism": "Ornithodoros kalahariensis",
+     "taxid": "1580572",
+     "full_E": 0.0014
+    }
+   ],
+   "domains_total": 437,
+   "domains_per_protein": {
+    "1": 324,
+    "2": 27,
+    "3": 9,
+    "4": 1,
+    "5": 1,
+    "11": 1,
+    "12": 1
+   },
+   "max_domains": {
+    "accession": "Q868Z9",
+    "entry": "PPN_DROME",
+    "protein": "Papilin",
+    "organism": "Drosophila melanogaster",
+    "taxid": "7227",
+    "domains": 12
+   },
+   "domains_vs_uniprot_features": [
+    {
+     "model": 1,
+     "uniprot": 0,
+     "n": 3
+    },
+    {
+     "model": 1,
+     "uniprot": 1,
+     "n": 316
+    },
+    {
+     "model": 1,
+     "uniprot": 2,
+     "n": 4
+    },
+    {
+     "model": 1,
+     "uniprot": 5,
+     "n": 1
+    },
+    {
+     "model": 2,
+     "uniprot": 2,
+     "n": 27
+    },
+    {
+     "model": 3,
+     "uniprot": 3,
+     "n": 9
+    },
+    {
+     "model": 4,
+     "uniprot": 4,
+     "n": 1
+    },
+    {
+     "model": 5,
+     "uniprot": 5,
+     "n": 1
+    },
+    {
+     "model": 11,
+     "uniprot": 11,
+     "n": 1
+    },
+    {
+     "model": 12,
+     "uniprot": 12,
+     "n": 1
+    }
+   ],
+   "domains_agree_with_uniprot": 356,
+   "compared_with_uniprot": 364,
+   "not_in_lineage_file": [],
+   "taxonomy": [
+    {
+     "group": "Chordata",
+     "subgroup": "Squamata",
+     "n": 146
+    },
+    {
+     "group": "Chordata",
+     "subgroup": "Mammalia",
+     "n": 62
+    },
+    {
+     "group": "Cnidaria",
+     "subgroup": "Anthozoa",
+     "n": 50
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Araneae",
+     "n": 44
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Insecta",
+     "n": 20
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Ixodida",
+     "n": 12
+    },
+    {
+     "group": "Mollusca",
+     "subgroup": "Bivalvia",
+     "n": 8
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Scorpiones",
+     "n": 7
+    },
+    {
+     "group": "Mollusca",
+     "subgroup": "Gastropoda",
+     "n": 4
+    },
+    {
+     "group": "Nematoda",
+     "subgroup": "Chromadorea",
+     "n": 4
+    },
+    {
+     "group": "Chordata",
+     "subgroup": "Actinopterygii",
+     "n": 3
+    },
+    {
+     "group": "Annelida",
+     "subgroup": "Polychaeta",
+     "n": 1
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Merostomata",
+     "n": 1
+    },
+    {
+     "group": "Chordata",
+     "subgroup": "Aves",
+     "n": 1
+    },
+    {
+     "group": "Chordata",
+     "subgroup": "Testudines",
+     "n": 1
+    }
+   ],
+   "species": 113,
+   "human": 18,
+   "top_species": [
+    [
+     "Cyriopagopus hainanus",
+     26
+    ],
+    [
+     "Homo sapiens",
+     18
+    ],
+    [
+     "Mus musculus",
+     16
+    ],
+    [
+     "Cyriopagopus schmidti",
+     15
+    ],
+    [
+     "Daboia siamensis",
+     14
+    ]
+   ]
+  },
+  "sequence_based": {
+   "hits_E10": 384,
+   "predicted": 363,
+   "predicted_pf00014": 363,
+   "predicted_other": [],
+   "pf00014_missed": [
+    {
+     "accession": "A0A1Q1NL17",
+     "entry": "HA11_HYAAI",
+     "protein": "Kunitz-type anticoagulant protein HA11",
+     "organism": "Hyalomma asiaticum",
+     "taxid": "266040",
+     "full_E": 0.08
+    },
+    {
+     "accession": "D3GGZ8",
+     "entry": "BLI5_HAECO",
+     "protein": "Kunitz-type protein bli-5",
+     "organism": "Haemonchus contortus",
+     "taxid": "6289",
+     "full_E": null
+    },
+    {
+     "accession": "O62247",
+     "entry": "BLI5_CAEEL",
+     "protein": "Kunitz-type protein bli-5",
+     "organism": "Caenorhabditis elegans",
+     "taxid": "6239",
+     "full_E": null
+    },
+    {
+     "accession": "P86963",
+     "entry": "KCP2_PINMA",
+     "protein": "BPTI/Kunitz domain-containing protein 2",
+     "organism": "Pinctada maxima",
+     "taxid": "104660",
+     "full_E": 0.0014
+    },
+    {
+     "accession": "Q8WPG5",
+     "entry": "KUNI_ORNKA",
+     "protein": "Thrombin inhibitor savignin",
+     "organism": "Ornithodoros kalahariensis",
+     "taxid": "1580572",
+     "full_E": 0.0013
+    }
+   ],
+   "domains_total": 435,
+   "domains_per_protein": {
+    "0": 1,
+    "1": 322,
+    "2": 27,
+    "3": 9,
+    "4": 1,
+    "5": 1,
+    "11": 1,
+    "12": 1
+   },
+   "max_domains": {
+    "accession": "Q868Z9",
+    "entry": "PPN_DROME",
+    "protein": "Papilin",
+    "organism": "Drosophila melanogaster",
+    "taxid": "7227",
+    "domains": 12
+   },
+   "domains_vs_uniprot_features": [
+    {
+     "model": 0,
+     "uniprot": 5,
+     "n": 1
+    },
+    {
+     "model": 1,
+     "uniprot": 0,
+     "n": 3
+    },
+    {
+     "model": 1,
+     "uniprot": 1,
+     "n": 315
+    },
+    {
+     "model": 1,
+     "uniprot": 2,
+     "n": 4
+    },
+    {
+     "model": 2,
+     "uniprot": 2,
+     "n": 27
+    },
+    {
+     "model": 3,
+     "uniprot": 3,
+     "n": 9
+    },
+    {
+     "model": 4,
+     "uniprot": 4,
+     "n": 1
+    },
+    {
+     "model": 5,
+     "uniprot": 5,
+     "n": 1
+    },
+    {
+     "model": 11,
+     "uniprot": 11,
+     "n": 1
+    },
+    {
+     "model": 12,
+     "uniprot": 12,
+     "n": 1
+    }
+   ],
+   "domains_agree_with_uniprot": 355,
+   "compared_with_uniprot": 363,
+   "not_in_lineage_file": [],
+   "taxonomy": [
+    {
+     "group": "Chordata",
+     "subgroup": "Squamata",
+     "n": 146
+    },
+    {
+     "group": "Chordata",
+     "subgroup": "Mammalia",
+     "n": 62
+    },
+    {
+     "group": "Cnidaria",
+     "subgroup": "Anthozoa",
+     "n": 50
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Araneae",
+     "n": 44
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Insecta",
+     "n": 20
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Ixodida",
+     "n": 12
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Scorpiones",
+     "n": 7
+    },
+    {
+     "group": "Mollusca",
+     "subgroup": "Bivalvia",
+     "n": 7
+    },
+    {
+     "group": "Mollusca",
+     "subgroup": "Gastropoda",
+     "n": 4
+    },
+    {
+     "group": "Nematoda",
+     "subgroup": "Chromadorea",
+     "n": 4
+    },
+    {
+     "group": "Chordata",
+     "subgroup": "Actinopterygii",
+     "n": 3
+    },
+    {
+     "group": "Annelida",
+     "subgroup": "Polychaeta",
+     "n": 1
+    },
+    {
+     "group": "Arthropoda",
+     "subgroup": "Merostomata",
+     "n": 1
+    },
+    {
+     "group": "Chordata",
+     "subgroup": "Aves",
+     "n": 1
+    },
+    {
+     "group": "Chordata",
+     "subgroup": "Testudines",
+     "n": 1
+    }
+   ],
+   "species": 113,
+   "human": 18,
+   "top_species": [
+    [
+     "Cyriopagopus hainanus",
+     26
+    ],
+    [
+     "Homo sapiens",
+     18
+    ],
+    [
+     "Mus musculus",
+     16
+    ],
+    [
+     "Cyriopagopus schmidti",
+     15
+    ],
+    [
+     "Daboia siamensis",
+     14
+    ]
+   ]
+  }
+ },
+ "consistency": {
+  "structure_based": {
+   "seeds": [
+    {
+     "seed": "4BQD:A",
+     "full_E": 3.2e-26,
+     "bits": 95.8,
+     "dom_E": 3.7e-26,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1YC0:I",
+     "full_E": 6.3e-25,
+     "bits": 91.7,
+     "dom_E": 7e-25,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1ZR0:B",
+     "full_E": 1.7e-26,
+     "bits": 96.7,
+     "dom_E": 1.8e-26,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "4DTG:K",
+     "full_E": 1.1e-25,
+     "bits": 94.1,
+     "dom_E": 1.2e-25,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1T8L:B",
+     "full_E": 7.7e-26,
+     "bits": 94.6,
+     "dom_E": 8.1e-26,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1KTH:A",
+     "full_E": 8.3e-27,
+     "bits": 97.7,
+     "dom_E": 8.8e-27,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1ZJD:B",
+     "full_E": 1.5e-25,
+     "bits": 93.7,
+     "dom_E": 1.6e-25,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1FAK:I",
+     "full_E": 2.2e-25,
+     "bits": 93.2,
+     "dom_E": 2.3e-25,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "4U30:X",
+     "full_E": 6.3e-21,
+     "bits": 78.9,
+     "dom_E": 6.6e-21,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "4U32:X",
+     "full_E": 4.4e-26,
+     "bits": 95.3,
+     "dom_E": 4.8e-26,
+     "n_dom_reported": 1
+    }
+   ],
+   "detected_at_threshold": 10,
+   "max_full_E": 6.3e-21,
+   "min_bits": 78.9
+  },
+  "sequence_based": {
+   "seeds": [
+    {
+     "seed": "4BQD:A",
+     "full_E": 2.8e-26,
+     "bits": 95.9,
+     "dom_E": 3.2e-26,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1YC0:I",
+     "full_E": 5.9e-25,
+     "bits": 91.7,
+     "dom_E": 6.6e-25,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1ZR0:B",
+     "full_E": 1.5e-26,
+     "bits": 96.8,
+     "dom_E": 1.7e-26,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "4DTG:K",
+     "full_E": 1.1e-25,
+     "bits": 94.0,
+     "dom_E": 1.2e-25,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1T8L:B",
+     "full_E": 6.3e-26,
+     "bits": 94.8,
+     "dom_E": 6.6e-26,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1KTH:A",
+     "full_E": 5.4e-27,
+     "bits": 98.2,
+     "dom_E": 5.6e-27,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1ZJD:B",
+     "full_E": 9.9e-26,
+     "bits": 94.1,
+     "dom_E": 1.1e-25,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "1FAK:I",
+     "full_E": 1.6e-25,
+     "bits": 93.4,
+     "dom_E": 1.8e-25,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "4U30:X",
+     "full_E": 4.8e-22,
+     "bits": 82.3,
+     "dom_E": 5.1e-22,
+     "n_dom_reported": 1
+    },
+    {
+     "seed": "4U32:X",
+     "full_E": 3e-26,
+     "bits": 95.8,
+     "dom_E": 3.3e-26,
+     "n_dom_reported": 1
+    }
+   ],
+   "detected_at_threshold": 10,
+   "max_full_E": 4.8e-22,
+   "min_bits": 82.3
+  }
+ },
+ "threshold": {
+  "value": 0.001,
+  "pooled_folds": {
+   "structure_based": {
+    "thr": 0.001,
+    "TP": 194,
+    "FP": 0,
+    "TN": 564993,
+    "FN": 3,
+    "MCC": 0.9924
+   },
+   "sequence_based": {
+    "thr": 0.001,
+    "TP": 194,
+    "FP": 0,
+    "TN": 564993,
+    "FN": 3,
+    "MCC": 0.9924
+   }
+  },
+  "cv_selected": {
+   "structure_based": {
+    "train1_test2": 0.001,
+    "train2_test1": 0.1
+   },
+   "sequence_based": {
+    "train1_test2": 0.001,
+    "train2_test1": 0.1
+   }
+  }
+ },
+ "identical_predictions": false
+}

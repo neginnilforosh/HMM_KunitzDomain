@@ -2,13 +2,14 @@
 # target name         accession  query name           accession    E-value  score  bias   E-value  score  bias   exp reg clu  ov env dom rep inc description of target
 # ------------------- ---------- -------------------- ---------- --------- ------ ----- --------- ------ -----   --- --- --- --- --- --- --- --- ---------------------
 sp|P17726|TAP_ORNMO   -          1D0D:A               -            2.1e-41  143.1   8.4   2.3e-41  142.9   8.4   1.0   1   0   0   1   1   1   1 Tick anticoagulant peptide OS=Ornithodoros moubata OX=6938 PE=1 SV=1
+sp|Q51845|HAGA2_PORGN -          1D0D:A               -            0.00012   26.6   7.3   9.8e+02    4.7   0.0   7.4   5   0   0   5   5   5   5 Hemagglutinin A OS=Porphyromonas gingivalis OX=837 GN=hagA PE=3 SV=1
 #
 # Program:         phmmer
 # Version:         3.4 (Aug 2023)
 # Pipeline mode:   SEARCH
-# Query file:      $TMPDIR/kunitz_divergent_seed/tap.fasta
+# Query file:      /tmp/kunitz_divergent_seed/tap.fasta
 # Target file:     Data/Processed/fold_2.fasta
-# Option settings: phmmer --tblout Results/divergent_seed/tap_similarity_fold2.tbl --noali -E 1e-3 --max --cpu 4 $TMPDIR/kunitz_divergent_seed/tap.fasta Data/Processed/fold_2.fasta 
-# Current dir:     HMM_KunitzDomain
-# Date:            Fri Nov 27 12:18:11 2026
+# Option settings: phmmer --tblout Results/divergent_seed/tap_similarity_fold2.tbl --noali -E 1e-3 --max --cpu 2 /tmp/kunitz_divergent_seed/tap.fasta Data/Processed/fold_2.fasta 
+# Current dir:     /home/claude/work/run
+# Date:            Sun Nov 29 03:02:38 2026
 # [ok]

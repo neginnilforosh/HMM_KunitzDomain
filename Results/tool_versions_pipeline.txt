@@ -1,5 +1,12 @@
-run_pipeline.sh, 2026-11-27 07:58 UTC, Linux aarch64
-hmmbuild:  HMMER 3.4 (Aug 2023); http://hmmer.org/
+run_pipeline.sh and divergent_seed.sh, 2026-11-29, Linux x86_64
+hmmbuild:  HMMER 3.4 (Aug 2023); http://hmmer.org/  (compiled from the hmmer-3.4 and easel-0.49 source tags)
 hmmsearch: HMMER 3.4 (Aug 2023); http://hmmer.org/
-muscle:    muscle 5.3.linux64 [29aa067]
-python:    Python 3.10.12, numpy 2.2.6, matplotlib 3.10.9
+muscle:    muscle 5.3.linux64 [29aa067] (run of 27 November 2026, see below)
+python:    Python 3.13.18, numpy 2.5.3, matplotlib 3.11.2
+Notes:
+  The 10 seed sequences are unchanged, so the MUSCLE step was not repeated: seeds_muscle5.afa and
+  divergent_seed/seeds11_muscle5.afa are the MUSCLE 5.3 alignments of the run of 27 November 2026.
+  With these alignments hmmbuild reproduces structure_based.hmm, sequence_based.hmm and
+  sequence_11.hmm exactly (structure_11.hmm differs only in the last digit of one COMPO value; the
+  stored file is used), hmmlogo reproduces structure_based_logo.txt, and hmmsearch reproduces the
+  tblout files of the earlier fold-1 search exactly.

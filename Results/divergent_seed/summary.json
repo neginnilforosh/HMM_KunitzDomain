@@ -7,8 +7,6 @@
   "C5H8E7",
   "P36235",
   "P56409",
-  "P83605",
-  "P84555",
   "Q09JW3",
   "Q09JW4",
   "Q8MVZ2",
@@ -40,53 +38,53 @@
  },
  "tap_similarity_phmmer": [
   {
-   "target": "sp|Q51845|HAGA2_PORGN",
-   "fold": 1,
-   "E": 0.00012,
-   "bits": 26.6
-  },
-  {
    "target": "sp|P17726|TAP_ORNMO",
    "fold": 2,
    "E": 2.1e-41,
    "bits": 143.1
+  },
+  {
+   "target": "sp|Q51845|HAGA2_PORGN",
+   "fold": 2,
+   "E": 0.00012,
+   "bits": 26.6
   }
  ],
  "cross_validation": {
   "structure_11": {
    "full": {
-    "threshold_test_fold1": 1e-06,
-    "threshold_test_fold2": 1e-08,
-    "TP": 202,
-    "FP": 0,
-    "FN": 9,
-    "MCC": 0.9784329139537766
+    "threshold_test_fold1": 0.01,
+    "threshold_test_fold2": 1e-07,
+    "TP": 191,
+    "FP": 5,
+    "FN": 6,
+    "MCC": 0.9720035924132571
    },
    "dom": {
-    "threshold_test_fold1": 0.1,
-    "threshold_test_fold2": 0.01,
-    "TP": 210,
-    "FP": 8,
-    "FN": 1,
-    "MCC": 0.979143596569155
+    "threshold_test_fold1": 0.01,
+    "threshold_test_fold2": 1e-07,
+    "TP": 191,
+    "FP": 3,
+    "FN": 6,
+    "MCC": 0.9770029110369272
    }
   },
   "sequence_11": {
    "full": {
-    "threshold_test_fold1": 1e-06,
-    "threshold_test_fold2": 0.01,
-    "TP": 207,
-    "FP": 4,
-    "FN": 4,
-    "MCC": 0.9810356881542537
+    "threshold_test_fold1": 0.1,
+    "threshold_test_fold2": 1e-07,
+    "TP": 192,
+    "FP": 5,
+    "FN": 5,
+    "MCC": 0.9746104396572741
    },
    "dom": {
     "threshold_test_fold1": 0.1,
     "threshold_test_fold2": 0.01,
-    "TP": 209,
-    "FP": 8,
-    "FN": 2,
-    "MCC": 0.9767228592011515
+    "TP": 196,
+    "FP": 6,
+    "FN": 1,
+    "MCC": 0.9825271492105973
    }
   }
  },
@@ -96,44 +94,44 @@
    "threshold": 0.1,
    "models": {
     "structure_based": {
-     "TP": 209,
+     "TP": 195,
      "FN": 2,
-     "ipr_detected": 7,
-     "ipr_total": 11,
-     "FP_other": 1,
-     "MCC_pf00014": 0.9767,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9841
+     "ipr_detected": 5,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9824,
+     "MCC_ipr_excluded": 0.9949,
+     "MCC_ipr_positive": 0.9853
     },
     "sequence_based": {
-     "TP": 209,
+     "TP": 195,
      "FN": 2,
-     "ipr_detected": 7,
-     "ipr_total": 11,
-     "FP_other": 1,
-     "MCC_pf00014": 0.9767,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9841
+     "ipr_detected": 5,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9824,
+     "MCC_ipr_excluded": 0.9949,
+     "MCC_ipr_positive": 0.9853
     },
     "structure_11": {
-     "TP": 211,
+     "TP": 197,
      "FN": 0,
-     "ipr_detected": 9,
-     "ipr_total": 11,
-     "FP_other": 1,
-     "MCC_pf00014": 0.9771,
-     "MCC_ipr_excluded": 0.9976,
-     "MCC_ipr_positive": 0.9932
+     "ipr_detected": 7,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9827,
+     "MCC_ipr_excluded": 1.0,
+     "MCC_ipr_positive": 0.9951
     },
     "sequence_11": {
-     "TP": 211,
+     "TP": 197,
      "FN": 0,
-     "ipr_detected": 9,
-     "ipr_total": 11,
-     "FP_other": 1,
-     "MCC_pf00014": 0.9771,
-     "MCC_ipr_excluded": 0.9976,
-     "MCC_ipr_positive": 0.9932
+     "ipr_detected": 7,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9827,
+     "MCC_ipr_excluded": 1.0,
+     "MCC_ipr_positive": 0.9951
     }
    }
   },
@@ -142,44 +140,44 @@
    "threshold": 0.01,
    "models": {
     "structure_based": {
-     "TP": 208,
+     "TP": 194,
      "FN": 3,
-     "ipr_detected": 3,
-     "ipr_total": 11,
+     "ipr_detected": 1,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9858,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9749
+     "MCC_pf00014": 0.9898,
+     "MCC_ipr_excluded": 0.9924,
+     "MCC_ipr_positive": 0.9729
     },
     "sequence_based": {
-     "TP": 208,
+     "TP": 194,
      "FN": 3,
-     "ipr_detected": 2,
-     "ipr_total": 11,
+     "ipr_detected": 1,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9881,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9726
+     "MCC_pf00014": 0.9898,
+     "MCC_ipr_excluded": 0.9924,
+     "MCC_ipr_positive": 0.9729
     },
     "structure_11": {
-     "TP": 210,
+     "TP": 196,
      "FN": 1,
-     "ipr_detected": 8,
-     "ipr_total": 11,
+     "ipr_detected": 7,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9791,
-     "MCC_ipr_excluded": 0.9976,
-     "MCC_ipr_positive": 0.9909
+     "MCC_pf00014": 0.9801,
+     "MCC_ipr_excluded": 0.9975,
+     "MCC_ipr_positive": 0.9927
     },
     "sequence_11": {
-     "TP": 209,
+     "TP": 195,
      "FN": 2,
-     "ipr_detected": 5,
-     "ipr_total": 11,
+     "ipr_detected": 4,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9835,
-     "MCC_ipr_excluded": 0.9952,
-     "MCC_ipr_positive": 0.9818
+     "MCC_pf00014": 0.9849,
+     "MCC_ipr_excluded": 0.9949,
+     "MCC_ipr_positive": 0.9829
     }
    }
   },
@@ -188,44 +186,44 @@
    "threshold": 0.001,
    "models": {
     "structure_based": {
-     "TP": 208,
+     "TP": 194,
      "FN": 3,
-     "ipr_detected": 1,
-     "ipr_total": 11,
+     "ipr_detected": 0,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9905,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9703
+     "MCC_pf00014": 0.9924,
+     "MCC_ipr_excluded": 0.9924,
+     "MCC_ipr_positive": 0.9704
     },
     "sequence_based": {
-     "TP": 208,
+     "TP": 194,
      "FN": 3,
-     "ipr_detected": 1,
-     "ipr_total": 11,
+     "ipr_detected": 0,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9905,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9703
+     "MCC_pf00014": 0.9924,
+     "MCC_ipr_excluded": 0.9924,
+     "MCC_ipr_positive": 0.9704
     },
     "structure_11": {
-     "TP": 208,
+     "TP": 194,
      "FN": 3,
-     "ipr_detected": 6,
-     "ipr_total": 11,
+     "ipr_detected": 5,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9788,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9818
+     "MCC_pf00014": 0.9798,
+     "MCC_ipr_excluded": 0.9924,
+     "MCC_ipr_positive": 0.9829
     },
     "sequence_11": {
-     "TP": 206,
+     "TP": 192,
      "FN": 5,
      "ipr_detected": 1,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9881,
-     "MCC_ipr_positive": 0.9656
+     "MCC_pf00014": 0.9847,
+     "MCC_ipr_excluded": 0.9872,
+     "MCC_ipr_positive": 0.9679
     }
    }
   },
@@ -234,44 +232,44 @@
    "threshold": 0.0001,
    "models": {
     "structure_based": {
-     "TP": 206,
+     "TP": 192,
      "FN": 5,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9881,
-     "MCC_ipr_excluded": 0.9881,
-     "MCC_ipr_positive": 0.9633
+     "MCC_pf00014": 0.9872,
+     "MCC_ipr_excluded": 0.9872,
+     "MCC_ipr_positive": 0.9654
     },
     "sequence_based": {
-     "TP": 206,
+     "TP": 192,
      "FN": 5,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9881,
-     "MCC_ipr_excluded": 0.9881,
-     "MCC_ipr_positive": 0.9633
+     "MCC_pf00014": 0.9872,
+     "MCC_ipr_excluded": 0.9872,
+     "MCC_ipr_positive": 0.9654
     },
     "structure_11": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 1,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9633
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9654
     },
     "sequence_11": {
-     "TP": 206,
+     "TP": 192,
      "FN": 5,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9881,
-     "MCC_ipr_excluded": 0.9881,
-     "MCC_ipr_positive": 0.9633
+     "MCC_pf00014": 0.9872,
+     "MCC_ipr_excluded": 0.9872,
+     "MCC_ipr_positive": 0.9654
     }
    }
   },
@@ -280,44 +278,44 @@
    "threshold": 1e-05,
    "models": {
     "structure_based": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     },
     "sequence_based": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     },
     "structure_11": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     },
     "sequence_11": {
-     "TP": 206,
+     "TP": 192,
      "FN": 5,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9881,
-     "MCC_ipr_excluded": 0.9881,
-     "MCC_ipr_positive": 0.9633
+     "MCC_pf00014": 0.9872,
+     "MCC_ipr_excluded": 0.9872,
+     "MCC_ipr_positive": 0.9654
     }
    }
   },
@@ -326,44 +324,44 @@
    "threshold": 1e-06,
    "models": {
     "structure_based": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     },
     "sequence_based": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     },
     "structure_11": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     },
     "sequence_11": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     }
    }
   },
@@ -372,44 +370,44 @@
    "threshold": 1e-07,
    "models": {
     "structure_based": {
-     "TP": 204,
-     "FN": 7,
-     "ipr_detected": 0,
-     "ipr_total": 11,
-     "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
-    },
-    "sequence_based": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
+    },
+    "sequence_based": {
+     "TP": 191,
+     "FN": 6,
+     "ipr_detected": 0,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     },
     "structure_11": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "sequence_11": {
-     "TP": 203,
-     "FN": 8,
+     "TP": 190,
+     "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9809,
-     "MCC_ipr_excluded": 0.9809,
-     "MCC_ipr_positive": 0.9562
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     }
    }
   },
@@ -418,44 +416,44 @@
    "threshold": 1e-08,
    "models": {
     "structure_based": {
-     "TP": 203,
-     "FN": 8,
+     "TP": 190,
+     "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9809,
-     "MCC_ipr_excluded": 0.9809,
-     "MCC_ipr_positive": 0.9562
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "sequence_based": {
-     "TP": 203,
-     "FN": 8,
+     "TP": 190,
+     "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9809,
-     "MCC_ipr_excluded": 0.9809,
-     "MCC_ipr_positive": 0.9562
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "structure_11": {
-     "TP": 202,
-     "FN": 9,
+     "TP": 189,
+     "FN": 8,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9784,
-     "MCC_ipr_excluded": 0.9784,
-     "MCC_ipr_positive": 0.9539
+     "MCC_pf00014": 0.9795,
+     "MCC_ipr_excluded": 0.9795,
+     "MCC_ipr_positive": 0.9578
     },
     "sequence_11": {
-     "TP": 201,
-     "FN": 10,
+     "TP": 188,
+     "FN": 9,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.976,
-     "MCC_ipr_excluded": 0.976,
-     "MCC_ipr_positive": 0.9515
+     "MCC_pf00014": 0.9769,
+     "MCC_ipr_excluded": 0.9769,
+     "MCC_ipr_positive": 0.9553
     }
    }
   },
@@ -464,44 +462,44 @@
    "threshold": 1e-09,
    "models": {
     "structure_based": {
-     "TP": 201,
-     "FN": 10,
+     "TP": 188,
+     "FN": 9,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.976,
-     "MCC_ipr_excluded": 0.976,
-     "MCC_ipr_positive": 0.9515
+     "MCC_pf00014": 0.9769,
+     "MCC_ipr_excluded": 0.9769,
+     "MCC_ipr_positive": 0.9553
     },
     "sequence_based": {
-     "TP": 201,
-     "FN": 10,
+     "TP": 188,
+     "FN": 9,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.976,
-     "MCC_ipr_excluded": 0.976,
-     "MCC_ipr_positive": 0.9515
+     "MCC_pf00014": 0.9769,
+     "MCC_ipr_excluded": 0.9769,
+     "MCC_ipr_positive": 0.9553
     },
     "structure_11": {
-     "TP": 200,
-     "FN": 11,
+     "TP": 188,
+     "FN": 9,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9736,
-     "MCC_ipr_excluded": 0.9736,
-     "MCC_ipr_positive": 0.9491
+     "MCC_pf00014": 0.9769,
+     "MCC_ipr_excluded": 0.9769,
+     "MCC_ipr_positive": 0.9553
     },
     "sequence_11": {
-     "TP": 199,
-     "FN": 12,
+     "TP": 187,
+     "FN": 10,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9711,
-     "MCC_ipr_excluded": 0.9711,
-     "MCC_ipr_positive": 0.9468
+     "MCC_pf00014": 0.9743,
+     "MCC_ipr_excluded": 0.9743,
+     "MCC_ipr_positive": 0.9528
     }
    }
   },
@@ -510,44 +508,44 @@
    "threshold": 1e-10,
    "models": {
     "structure_based": {
-     "TP": 199,
-     "FN": 12,
+     "TP": 186,
+     "FN": 11,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9711,
-     "MCC_ipr_excluded": 0.9711,
-     "MCC_ipr_positive": 0.9468
+     "MCC_pf00014": 0.9717,
+     "MCC_ipr_excluded": 0.9717,
+     "MCC_ipr_positive": 0.9502
     },
     "sequence_based": {
-     "TP": 199,
-     "FN": 12,
+     "TP": 186,
+     "FN": 11,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9711,
-     "MCC_ipr_excluded": 0.9711,
-     "MCC_ipr_positive": 0.9468
+     "MCC_pf00014": 0.9717,
+     "MCC_ipr_excluded": 0.9717,
+     "MCC_ipr_positive": 0.9502
     },
     "structure_11": {
-     "TP": 196,
-     "FN": 15,
+     "TP": 184,
+     "FN": 13,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9664,
+     "MCC_ipr_excluded": 0.9664,
+     "MCC_ipr_positive": 0.9451
+    },
+    "sequence_11": {
+     "TP": 183,
+     "FN": 14,
+     "ipr_detected": 0,
+     "ipr_total": 9,
      "FP_other": 0,
      "MCC_pf00014": 0.9638,
      "MCC_ipr_excluded": 0.9638,
-     "MCC_ipr_positive": 0.9396
-    },
-    "sequence_11": {
-     "TP": 195,
-     "FN": 16,
-     "ipr_detected": 0,
-     "ipr_total": 11,
-     "FP_other": 0,
-     "MCC_pf00014": 0.9613,
-     "MCC_ipr_excluded": 0.9613,
-     "MCC_ipr_positive": 0.9372
+     "MCC_ipr_positive": 0.9425
     }
    }
   },
@@ -556,44 +554,44 @@
    "threshold": 1e-11,
    "models": {
     "structure_based": {
-     "TP": 192,
-     "FN": 19,
+     "TP": 180,
+     "FN": 17,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9539,
-     "MCC_ipr_excluded": 0.9539,
-     "MCC_ipr_positive": 0.93
+     "MCC_pf00014": 0.9559,
+     "MCC_ipr_excluded": 0.9559,
+     "MCC_ipr_positive": 0.9347
     },
     "sequence_based": {
-     "TP": 191,
-     "FN": 20,
+     "TP": 179,
+     "FN": 18,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9514,
-     "MCC_ipr_excluded": 0.9514,
-     "MCC_ipr_positive": 0.9275
+     "MCC_pf00014": 0.9532,
+     "MCC_ipr_excluded": 0.9532,
+     "MCC_ipr_positive": 0.9321
     },
     "structure_11": {
-     "TP": 188,
-     "FN": 23,
+     "TP": 176,
+     "FN": 21,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9439,
-     "MCC_ipr_excluded": 0.9439,
-     "MCC_ipr_positive": 0.9202
+     "MCC_pf00014": 0.9452,
+     "MCC_ipr_excluded": 0.9452,
+     "MCC_ipr_positive": 0.9243
     },
     "sequence_11": {
-     "TP": 192,
-     "FN": 19,
+     "TP": 180,
+     "FN": 17,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9539,
-     "MCC_ipr_excluded": 0.9539,
-     "MCC_ipr_positive": 0.93
+     "MCC_pf00014": 0.9559,
+     "MCC_ipr_excluded": 0.9559,
+     "MCC_ipr_positive": 0.9347
     }
    }
   },
@@ -602,44 +600,44 @@
    "threshold": 1e-12,
    "models": {
     "structure_based": {
-     "TP": 189,
-     "FN": 22,
+     "TP": 177,
+     "FN": 20,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9464,
-     "MCC_ipr_excluded": 0.9464,
-     "MCC_ipr_positive": 0.9227
+     "MCC_pf00014": 0.9479,
+     "MCC_ipr_excluded": 0.9479,
+     "MCC_ipr_positive": 0.9269
     },
     "sequence_based": {
-     "TP": 188,
-     "FN": 23,
+     "TP": 176,
+     "FN": 21,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9439,
-     "MCC_ipr_excluded": 0.9439,
-     "MCC_ipr_positive": 0.9202
+     "MCC_pf00014": 0.9452,
+     "MCC_ipr_excluded": 0.9452,
+     "MCC_ipr_positive": 0.9243
     },
     "structure_11": {
-     "TP": 186,
-     "FN": 25,
-     "ipr_detected": 0,
-     "ipr_total": 11,
-     "FP_other": 0,
-     "MCC_pf00014": 0.9389,
-     "MCC_ipr_excluded": 0.9389,
-     "MCC_ipr_positive": 0.9153
-    },
-    "sequence_11": {
-     "TP": 188,
+     "TP": 174,
      "FN": 23,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9439,
-     "MCC_ipr_excluded": 0.9439,
-     "MCC_ipr_positive": 0.9202
+     "MCC_pf00014": 0.9398,
+     "MCC_ipr_excluded": 0.9398,
+     "MCC_ipr_positive": 0.919
+    },
+    "sequence_11": {
+     "TP": 176,
+     "FN": 21,
+     "ipr_detected": 0,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9452,
+     "MCC_ipr_excluded": 0.9452,
+     "MCC_ipr_positive": 0.9243
     }
    }
   },
@@ -648,44 +646,44 @@
    "threshold": 0.1,
    "models": {
     "structure_based": {
-     "TP": 209,
+     "TP": 195,
      "FN": 2,
-     "ipr_detected": 5,
-     "ipr_total": 11,
-     "FP_other": 1,
-     "MCC_pf00014": 0.9813,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9795
+     "ipr_detected": 3,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9873,
+     "MCC_ipr_excluded": 0.9949,
+     "MCC_ipr_positive": 0.9804
     },
     "sequence_based": {
-     "TP": 209,
+     "TP": 195,
      "FN": 2,
-     "ipr_detected": 5,
-     "ipr_total": 11,
-     "FP_other": 1,
-     "MCC_pf00014": 0.9813,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9795
+     "ipr_detected": 3,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9873,
+     "MCC_ipr_excluded": 0.9949,
+     "MCC_ipr_positive": 0.9804
     },
     "structure_11": {
-     "TP": 211,
+     "TP": 197,
      "FN": 0,
-     "ipr_detected": 8,
-     "ipr_total": 11,
-     "FP_other": 1,
-     "MCC_pf00014": 0.9793,
-     "MCC_ipr_excluded": 0.9976,
-     "MCC_ipr_positive": 0.991
+     "ipr_detected": 6,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9851,
+     "MCC_ipr_excluded": 1.0,
+     "MCC_ipr_positive": 0.9927
     },
     "sequence_11": {
-     "TP": 211,
+     "TP": 197,
      "FN": 0,
-     "ipr_detected": 8,
-     "ipr_total": 11,
-     "FP_other": 1,
-     "MCC_pf00014": 0.9793,
-     "MCC_ipr_excluded": 0.9976,
-     "MCC_ipr_positive": 0.991
+     "ipr_detected": 6,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9851,
+     "MCC_ipr_excluded": 1.0,
+     "MCC_ipr_positive": 0.9927
     }
    }
   },
@@ -694,44 +692,44 @@
    "threshold": 0.01,
    "models": {
     "structure_based": {
-     "TP": 208,
+     "TP": 194,
      "FN": 3,
-     "ipr_detected": 2,
-     "ipr_total": 11,
+     "ipr_detected": 0,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9881,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9726
+     "MCC_pf00014": 0.9924,
+     "MCC_ipr_excluded": 0.9924,
+     "MCC_ipr_positive": 0.9704
     },
     "sequence_based": {
-     "TP": 208,
+     "TP": 194,
      "FN": 3,
-     "ipr_detected": 1,
-     "ipr_total": 11,
+     "ipr_detected": 0,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9905,
-     "MCC_ipr_excluded": 0.9929,
-     "MCC_ipr_positive": 0.9703
+     "MCC_pf00014": 0.9924,
+     "MCC_ipr_excluded": 0.9924,
+     "MCC_ipr_positive": 0.9704
     },
     "structure_11": {
-     "TP": 210,
+     "TP": 196,
      "FN": 1,
-     "ipr_detected": 6,
-     "ipr_total": 11,
+     "ipr_detected": 5,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9837,
-     "MCC_ipr_excluded": 0.9976,
-     "MCC_ipr_positive": 0.9864
+     "MCC_pf00014": 0.985,
+     "MCC_ipr_excluded": 0.9975,
+     "MCC_ipr_positive": 0.9878
     },
     "sequence_11": {
-     "TP": 209,
+     "TP": 195,
      "FN": 2,
-     "ipr_detected": 5,
-     "ipr_total": 11,
+     "ipr_detected": 4,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9835,
-     "MCC_ipr_excluded": 0.9952,
-     "MCC_ipr_positive": 0.9818
+     "MCC_pf00014": 0.9849,
+     "MCC_ipr_excluded": 0.9949,
+     "MCC_ipr_positive": 0.9829
     }
    }
   },
@@ -740,44 +738,44 @@
    "threshold": 0.001,
    "models": {
     "structure_based": {
-     "TP": 207,
+     "TP": 193,
      "FN": 4,
-     "ipr_detected": 1,
-     "ipr_total": 11,
+     "ipr_detected": 0,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9881,
-     "MCC_ipr_excluded": 0.9905,
+     "MCC_pf00014": 0.9898,
+     "MCC_ipr_excluded": 0.9898,
      "MCC_ipr_positive": 0.9679
     },
     "sequence_based": {
-     "TP": 207,
+     "TP": 193,
      "FN": 4,
-     "ipr_detected": 1,
-     "ipr_total": 11,
+     "ipr_detected": 0,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9881,
-     "MCC_ipr_excluded": 0.9905,
+     "MCC_pf00014": 0.9898,
+     "MCC_ipr_excluded": 0.9898,
      "MCC_ipr_positive": 0.9679
     },
     "structure_11": {
-     "TP": 207,
+     "TP": 193,
      "FN": 4,
-     "ipr_detected": 5,
-     "ipr_total": 11,
+     "ipr_detected": 4,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9787,
-     "MCC_ipr_excluded": 0.9905,
-     "MCC_ipr_positive": 0.9772
+     "MCC_pf00014": 0.9797,
+     "MCC_ipr_excluded": 0.9898,
+     "MCC_ipr_positive": 0.9779
     },
     "sequence_11": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 1,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9633
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9654
     }
    }
   },
@@ -786,44 +784,44 @@
    "threshold": 0.0001,
    "models": {
     "structure_based": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     },
     "sequence_based": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     },
     "structure_11": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 1,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9809,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9795,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9629
     },
     "sequence_11": {
-     "TP": 205,
+     "TP": 191,
      "FN": 6,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9857,
-     "MCC_ipr_excluded": 0.9857,
-     "MCC_ipr_positive": 0.9609
+     "MCC_pf00014": 0.9846,
+     "MCC_ipr_excluded": 0.9846,
+     "MCC_ipr_positive": 0.9629
     }
    }
   },
@@ -832,44 +830,44 @@
    "threshold": 1e-05,
    "models": {
     "structure_based": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "sequence_based": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "structure_11": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "sequence_11": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     }
    }
   },
@@ -878,44 +876,44 @@
    "threshold": 1e-06,
    "models": {
     "structure_based": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "sequence_based": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "structure_11": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "sequence_11": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     }
    }
   },
@@ -924,44 +922,44 @@
    "threshold": 1e-07,
    "models": {
     "structure_based": {
-     "TP": 203,
-     "FN": 8,
-     "ipr_detected": 0,
-     "ipr_total": 11,
-     "FP_other": 0,
-     "MCC_pf00014": 0.9809,
-     "MCC_ipr_excluded": 0.9809,
-     "MCC_ipr_positive": 0.9562
-    },
-    "sequence_based": {
-     "TP": 204,
+     "TP": 190,
      "FN": 7,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9833,
-     "MCC_ipr_excluded": 0.9833,
-     "MCC_ipr_positive": 0.9586
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
+    },
+    "sequence_based": {
+     "TP": 190,
+     "FN": 7,
+     "ipr_detected": 0,
+     "ipr_total": 9,
+     "FP_other": 0,
+     "MCC_pf00014": 0.9821,
+     "MCC_ipr_excluded": 0.9821,
+     "MCC_ipr_positive": 0.9604
     },
     "structure_11": {
-     "TP": 203,
+     "TP": 189,
      "FN": 8,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9809,
-     "MCC_ipr_excluded": 0.9809,
-     "MCC_ipr_positive": 0.9562
+     "MCC_pf00014": 0.9795,
+     "MCC_ipr_excluded": 0.9795,
+     "MCC_ipr_positive": 0.9578
     },
     "sequence_11": {
-     "TP": 201,
-     "FN": 10,
+     "TP": 188,
+     "FN": 9,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.976,
-     "MCC_ipr_excluded": 0.976,
-     "MCC_ipr_positive": 0.9515
+     "MCC_pf00014": 0.9769,
+     "MCC_ipr_excluded": 0.9769,
+     "MCC_ipr_positive": 0.9553
     }
    }
   },
@@ -970,44 +968,44 @@
    "threshold": 1e-08,
    "models": {
     "structure_based": {
-     "TP": 201,
-     "FN": 10,
+     "TP": 188,
+     "FN": 9,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.976,
-     "MCC_ipr_excluded": 0.976,
-     "MCC_ipr_positive": 0.9515
+     "MCC_pf00014": 0.9769,
+     "MCC_ipr_excluded": 0.9769,
+     "MCC_ipr_positive": 0.9553
     },
     "sequence_based": {
-     "TP": 201,
-     "FN": 10,
+     "TP": 188,
+     "FN": 9,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.976,
-     "MCC_ipr_excluded": 0.976,
-     "MCC_ipr_positive": 0.9515
+     "MCC_pf00014": 0.9769,
+     "MCC_ipr_excluded": 0.9769,
+     "MCC_ipr_positive": 0.9553
     },
     "structure_11": {
-     "TP": 200,
-     "FN": 11,
+     "TP": 187,
+     "FN": 10,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9736,
-     "MCC_ipr_excluded": 0.9736,
-     "MCC_ipr_positive": 0.9491
+     "MCC_pf00014": 0.9743,
+     "MCC_ipr_excluded": 0.9743,
+     "MCC_ipr_positive": 0.9528
     },
     "sequence_11": {
-     "TP": 199,
-     "FN": 12,
+     "TP": 186,
+     "FN": 11,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9711,
-     "MCC_ipr_excluded": 0.9711,
-     "MCC_ipr_positive": 0.9468
+     "MCC_pf00014": 0.9717,
+     "MCC_ipr_excluded": 0.9717,
+     "MCC_ipr_positive": 0.9502
     }
    }
   },
@@ -1016,44 +1014,44 @@
    "threshold": 1e-09,
    "models": {
     "structure_based": {
-     "TP": 197,
-     "FN": 14,
+     "TP": 184,
+     "FN": 13,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9662,
-     "MCC_ipr_excluded": 0.9662,
-     "MCC_ipr_positive": 0.942
+     "MCC_pf00014": 0.9664,
+     "MCC_ipr_excluded": 0.9664,
+     "MCC_ipr_positive": 0.9451
     },
     "sequence_based": {
-     "TP": 196,
-     "FN": 15,
+     "TP": 183,
+     "FN": 14,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
      "MCC_pf00014": 0.9638,
      "MCC_ipr_excluded": 0.9638,
-     "MCC_ipr_positive": 0.9396
+     "MCC_ipr_positive": 0.9425
     },
     "structure_11": {
-     "TP": 197,
-     "FN": 14,
+     "TP": 185,
+     "FN": 12,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9662,
-     "MCC_ipr_excluded": 0.9662,
-     "MCC_ipr_positive": 0.942
+     "MCC_pf00014": 0.9691,
+     "MCC_ipr_excluded": 0.9691,
+     "MCC_ipr_positive": 0.9476
     },
     "sequence_11": {
-     "TP": 195,
-     "FN": 16,
+     "TP": 183,
+     "FN": 14,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9613,
-     "MCC_ipr_excluded": 0.9613,
-     "MCC_ipr_positive": 0.9372
+     "MCC_pf00014": 0.9638,
+     "MCC_ipr_excluded": 0.9638,
+     "MCC_ipr_positive": 0.9425
     }
    }
   },
@@ -1062,44 +1060,44 @@
    "threshold": 1e-10,
    "models": {
     "structure_based": {
-     "TP": 195,
-     "FN": 16,
+     "TP": 182,
+     "FN": 15,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9613,
-     "MCC_ipr_excluded": 0.9613,
-     "MCC_ipr_positive": 0.9372
+     "MCC_pf00014": 0.9612,
+     "MCC_ipr_excluded": 0.9612,
+     "MCC_ipr_positive": 0.9399
     },
     "sequence_based": {
-     "TP": 193,
-     "FN": 18,
+     "TP": 181,
+     "FN": 16,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9564,
-     "MCC_ipr_excluded": 0.9564,
-     "MCC_ipr_positive": 0.9324
+     "MCC_pf00014": 0.9585,
+     "MCC_ipr_excluded": 0.9585,
+     "MCC_ipr_positive": 0.9373
     },
     "structure_11": {
-     "TP": 192,
-     "FN": 19,
+     "TP": 180,
+     "FN": 17,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9539,
-     "MCC_ipr_excluded": 0.9539,
-     "MCC_ipr_positive": 0.93
+     "MCC_pf00014": 0.9559,
+     "MCC_ipr_excluded": 0.9559,
+     "MCC_ipr_positive": 0.9347
     },
     "sequence_11": {
-     "TP": 192,
-     "FN": 19,
+     "TP": 180,
+     "FN": 17,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9539,
-     "MCC_ipr_excluded": 0.9539,
-     "MCC_ipr_positive": 0.93
+     "MCC_pf00014": 0.9559,
+     "MCC_ipr_excluded": 0.9559,
+     "MCC_ipr_positive": 0.9347
     }
    }
   },
@@ -1108,44 +1106,44 @@
    "threshold": 1e-11,
    "models": {
     "structure_based": {
-     "TP": 189,
-     "FN": 22,
+     "TP": 177,
+     "FN": 20,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9464,
-     "MCC_ipr_excluded": 0.9464,
-     "MCC_ipr_positive": 0.9227
+     "MCC_pf00014": 0.9479,
+     "MCC_ipr_excluded": 0.9479,
+     "MCC_ipr_positive": 0.9269
     },
     "sequence_based": {
-     "TP": 189,
-     "FN": 22,
+     "TP": 177,
+     "FN": 20,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9464,
-     "MCC_ipr_excluded": 0.9464,
-     "MCC_ipr_positive": 0.9227
+     "MCC_pf00014": 0.9479,
+     "MCC_ipr_excluded": 0.9479,
+     "MCC_ipr_positive": 0.9269
     },
     "structure_11": {
-     "TP": 184,
-     "FN": 27,
+     "TP": 172,
+     "FN": 25,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9338,
-     "MCC_ipr_excluded": 0.9338,
-     "MCC_ipr_positive": 0.9104
+     "MCC_pf00014": 0.9344,
+     "MCC_ipr_excluded": 0.9344,
+     "MCC_ipr_positive": 0.9137
     },
     "sequence_11": {
-     "TP": 185,
-     "FN": 26,
+     "TP": 173,
+     "FN": 24,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9363,
-     "MCC_ipr_excluded": 0.9363,
-     "MCC_ipr_positive": 0.9128
+     "MCC_pf00014": 0.9371,
+     "MCC_ipr_excluded": 0.9371,
+     "MCC_ipr_positive": 0.9164
     }
    }
   },
@@ -1154,44 +1152,44 @@
    "threshold": 1e-12,
    "models": {
     "structure_based": {
-     "TP": 185,
-     "FN": 26,
+     "TP": 173,
+     "FN": 24,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9363,
-     "MCC_ipr_excluded": 0.9363,
-     "MCC_ipr_positive": 0.9128
+     "MCC_pf00014": 0.9371,
+     "MCC_ipr_excluded": 0.9371,
+     "MCC_ipr_positive": 0.9164
     },
     "sequence_based": {
-     "TP": 185,
-     "FN": 26,
+     "TP": 173,
+     "FN": 24,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9363,
-     "MCC_ipr_excluded": 0.9363,
-     "MCC_ipr_positive": 0.9128
+     "MCC_pf00014": 0.9371,
+     "MCC_ipr_excluded": 0.9371,
+     "MCC_ipr_positive": 0.9164
     },
     "structure_11": {
-     "TP": 178,
-     "FN": 33,
+     "TP": 167,
+     "FN": 30,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9185,
-     "MCC_ipr_excluded": 0.9185,
-     "MCC_ipr_positive": 0.8954
+     "MCC_pf00014": 0.9207,
+     "MCC_ipr_excluded": 0.9207,
+     "MCC_ipr_positive": 0.9003
     },
     "sequence_11": {
-     "TP": 182,
-     "FN": 29,
+     "TP": 170,
+     "FN": 27,
      "ipr_detected": 0,
-     "ipr_total": 11,
+     "ipr_total": 9,
      "FP_other": 0,
-     "MCC_pf00014": 0.9287,
-     "MCC_ipr_excluded": 0.9287,
-     "MCC_ipr_positive": 0.9054
+     "MCC_pf00014": 0.9289,
+     "MCC_ipr_excluded": 0.9289,
+     "MCC_ipr_positive": 0.9084
     }
    }
   }
@@ -1199,20 +1197,20 @@
  "evalues_full_dom": {
   "A0A1Q1NL17": {
    "structure_based": [
-    0.028,
-    0.054
+    0.027,
+    0.053
    ],
    "sequence_based": [
-    0.041,
-    0.083
+    0.04,
+    0.082
    ],
    "structure_11": [
-    0.0046,
-    0.0071
+    0.0045,
+    0.007
    ],
    "sequence_11": [
     0.025,
-    0.046
+    0.045
    ]
   },
   "O62247": {
@@ -1225,8 +1223,8 @@
     10.0
    ],
    "structure_11": [
-    0.00057,
-    0.00057
+    0.00056,
+    0.00056
    ],
    "sequence_11": [
     0.002,
@@ -1253,29 +1251,29 @@
   },
   "Q8WPG5": {
    "structure_based": [
-    0.00072,
+    0.00071,
     0.0045
    ],
    "sequence_based": [
-    0.00066,
-    0.0043
+    0.00065,
+    0.0042
    ],
    "structure_11": [
-    0.0041,
-    0.0041
+    0.004,
+    0.004
    ],
    "sequence_11": [
-    0.0047,
-    0.0055
+    0.0046,
+    0.0054
    ]
   },
   "C0HMD5": {
    "structure_based": [
-    0.014,
+    0.013,
     1.8
    ],
    "sequence_based": [
-    0.04,
+    0.039,
     2.3
    ],
    "structure_11": [
@@ -1284,7 +1282,7 @@
    ],
    "sequence_11": [
     0.018,
-    0.77
+    0.75
    ]
   },
   "C5H8E7": {
@@ -1311,16 +1309,16 @@
     2.4
    ],
    "sequence_based": [
-    1.7,
-    2.8
+    1.6,
+    2.7
    ],
    "structure_11": [
-    0.0045,
-    0.0058
+    0.0044,
+    0.0057
    ],
    "sequence_11": [
-    0.031,
-    0.045
+    0.03,
+    0.044
    ]
   },
   "P56409": {
@@ -1329,84 +1327,48 @@
     0.025
    ],
    "sequence_based": [
-    0.0064,
+    0.0063,
     0.03
    ],
    "structure_11": [
-    0.0065,
+    0.0064,
     0.013
    ],
    "sequence_11": [
-    0.0066,
-    0.0066
-   ]
-  },
-  "P83605": {
-   "structure_based": [
-    0.0086,
-    0.0086
-   ],
-   "sequence_based": [
-    0.012,
-    0.012
-   ],
-   "structure_11": [
-    0.022,
-    0.022
-   ],
-   "sequence_11": [
-    0.04,
-    0.041
-   ]
-  },
-  "P84555": {
-   "structure_based": [
-    0.00024,
-    0.00024
-   ],
-   "sequence_based": [
-    0.00032,
-    0.00032
-   ],
-   "structure_11": [
-    0.00044,
-    0.00044
-   ],
-   "sequence_11": [
-    0.0018,
-    0.0018
+    0.0065,
+    0.0065
    ]
   },
   "Q09JW3": {
    "structure_based": [
-    0.047,
-    0.069
+    0.046,
+    0.067
    ],
    "sequence_based": [
     0.045,
-    0.07
+    0.069
    ],
    "structure_11": [
-    0.00036,
-    0.00052
+    0.00035,
+    0.00051
    ],
    "sequence_11": [
-    0.0005,
-    0.00076
+    0.00049,
+    0.00075
    ]
   },
   "Q09JW4": {
    "structure_based": [
-    0.07,
-    0.4
+    0.068,
+    0.39
    ],
    "sequence_based": [
-    0.078,
-    0.34
+    0.077,
+    0.33
    ],
    "structure_11": [
     0.00031,
-    0.00072
+    0.00071
    ],
    "sequence_11": [
     0.0017,
@@ -1416,11 +1378,11 @@
   "Q8MVZ2": {
    "structure_based": [
     1.5,
-    2.6
+    2.5
    ],
    "sequence_based": [
     2.0,
-    3.8
+    3.7
    ],
    "structure_11": [
     0.00011,
@@ -1433,38 +1395,38 @@
   },
   "Q8MVZ3": {
    "structure_based": [
-    0.66,
+    0.65,
     1.1
    ],
    "sequence_based": [
     1.4,
-    2.6
+    2.5
    ],
    "structure_11": [
     1.8e-05,
-    2.4e-05
+    2.3e-05
    ],
    "sequence_11": [
     0.0024,
-    0.0039
+    0.0038
    ]
   },
   "W6HZ31": {
    "structure_based": [
     0.041,
-    0.06
+    0.059
    ],
    "sequence_based": [
-    0.048,
-    0.064
+    0.047,
+    0.063
    ],
    "structure_11": [
-    0.2,
+    0.19,
     0.3
    ],
    "sequence_11": [
     0.25,
-    0.36
+    0.35
    ]
   }
  }

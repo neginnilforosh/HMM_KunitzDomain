@@ -1,0 +1,10 @@
+PDB representatives:          35
+seed candidates:              11
+PF00014 entries:              398
+PF00014 without fragments:    368
+positives after CD-HIT 90%:   205
+seed-similar positives:              8
+positives, fold 1 / fold 2:   99 / 98
+other entries:                574229
+other entries, no fragments:  564993
+negatives, fold 1 / fold 2:   282497 / 282496
