@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Figures 1-4 of the report.
+"""Figures 1-5 of the report.
 
 Figure 1  structure panels rendered with 3Dmol.js (Scripts/figure1_3dmol.html), labelled here
 Figure 2  structural seed alignment, residues placed differently by MUSCLE, HMM logo
 Figure 3  MCC across E-value thresholds, both models, both folds, both score types
 Figure 4  per-sequence full-sequence E-values of the two models against each other
+Figure 5  Swiss-Prot scan: taxonomy of the predicted proteins, Kunitz domains per protein
 
 Usage: python3 Scripts/make_figures.py --processed Data/Processed --results Results
 Figure 1 is skipped when Results/Figures/panels/figure1_panels_3dmol.png does not exist yet.
@@ -300,10 +301,12 @@ def figure4(results, interpro, out):
     S, Q = load_class(results, "structure_based"), load_class(results, "sequence_based")
     ipr = {r["Entry"]: r for r in csv.DictReader(open(interpro), delimiter="\t")}
     ev = json.load(open(Path(results) / "evaluation.json"))
-    thr = ev["structure_based"]["full"]["cv"]["train1_test2"]["thr"]
-    assert thr == ev["structure_based"]["full"]["cv"]["train2_test1"]["thr"] == \
-        ev["sequence_based"]["full"]["cv"]["train1_test2"]["thr"] == ev["sequence_based"]["full"]["cv"]["train2_test1"]["thr"]
-    t = -math.log10(thr)
+    # thresholds applied to test fold 1 and test fold 2 (identical for the two models, checked)
+    thr = {1: ev["structure_based"]["full"]["cv"]["train2_test1"]["thr"],
+           2: ev["structure_based"]["full"]["cv"]["train1_test2"]["thr"]}
+    assert thr == {1: ev["sequence_based"]["full"]["cv"]["train2_test1"]["thr"],
+                   2: ev["sequence_based"]["full"]["cv"]["train1_test2"]["thr"]}
+    tlines = sorted({-math.log10(v) for v in thr.values()})
 
     def pts(selector):
         keys = [k for k in S if selector(k)]
@@ -316,8 +319,9 @@ def figure4(results, interpro, out):
     fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.3), gridspec_kw={"wspace": 0.28})
     for ax, lim, letter in zip(axes, (195, 8.5), "ab"):
         ax.plot([-2, lim], [-2, lim], color="0.75", lw=0.7, zorder=1)
-        ax.axvline(t, color="0.35", ls=":", lw=0.8, zorder=1)
-        ax.axhline(t, color="0.35", ls=":", lw=0.8, zorder=1)
+        for t in tlines:
+            ax.axvline(t, color="0.35", ls=":", lw=0.8, zorder=1)
+            ax.axhline(t, color="0.35", ls=":", lw=0.8, zorder=1)
         ax.scatter(neg_x, neg_y, s=12, facecolor="white", edgecolor="0.45", lw=0.7, zorder=2,
                    label=f"negatives with a hit, no InterPro Kunitz annotation (n = {len(neg_k)})")
         ax.scatter(ipr_x, ipr_y, s=16, marker="D", facecolor="#e08214", edgecolor="black", lw=0.4, zorder=3,
@@ -337,18 +341,96 @@ def figure4(results, interpro, out):
                                 edgecolor="black", zorder=6))
     axes[0].text(11.5, -5.0, "b", fontsize=7, fontweight="bold", va="center", ha="left")
     # labels in the zoomed panel
-    notes = {"P84555": ("RsTIQ7 (false positive)", 0.55, -1.15), "Q8WPG5": ("savignin", -1.9, 0.75),
-             "A0A1Q1NL17": ("HA11", 0.45, -0.55),
+    notes = {"P56409": ("ornithodorin", 0.9, -1.0), "Q8WPG5": ("savignin", -1.9, 0.75),
+             "A0A1Q1NL17": ("HA11", 0.45, -0.75),
              "O62247": ("no hit in either model:\nbli-5 × 2, TAP, Ra-KLP", 4.35, 0.25)}
     for acc, (text, dx, dy) in notes.items():
         x, y = -math.log10(S[acc][1]), -math.log10(Q[acc][1])
         axes[1].annotate(text, xy=(x, y), xytext=(x + dx, y + dy), fontsize=6.5,
                          arrowprops=dict(arrowstyle="-", lw=0.5, color="0.3", shrinkA=0, shrinkB=2))
-    axes[1].text(t + 0.1, 8.2, f"threshold $10^{{-{int(t)}}}$", fontsize=6.5, va="top")
+    for k, t in ((1, -math.log10(thr[1])), (2, -math.log10(thr[2]))):
+        axes[1].text(t + 0.1, 8.2, f"$10^{{-{round(t)}}}$\n(fold {k})", fontsize=6.5, va="top")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h[::-1], l[::-1], loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.07), columnspacing=1.0,
                handletextpad=0.3)
     save(fig, out, "Figure4_evalue_scatter")
+
+
+# ---------------------------------------------------------------- Figure 5
+def figure5(results, out):
+    """Swiss-Prot scan with the structure-based HMM: (a) taxonomic groups of the predicted proteins,
+    (b) Kunitz domains per protein (model hits passing the threshold) and BPTI/Kunitz DOMAIN
+    features of the same UniProt entries."""
+    scan = json.load(open(Path(results) / "swissprot_scan" / "summary.json"))
+    s = scan["models"]["structure_based"]
+    blue = MODEL_COLOR["structure_based"]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.0, 3.1), gridspec_kw={"width_ratios": [1.15, 1], "wspace": 0.55})
+    # (a) groups ordered by phylum total, subgroups by size
+    tax = s["taxonomy"]
+    tot = {}
+    for t in tax:
+        tot[t["group"]] = tot.get(t["group"], 0) + t["n"]
+    tax = sorted(tax, key=lambda t: (-tot[t["group"]], t["group"], -t["n"], t["subgroup"]))
+    y, labels, gaps, prev, pos = [], [], [], None, 0.0
+    for t in tax:
+        if prev is not None and t["group"] != prev:
+            pos += 0.6
+        y.append(pos)
+        labels.append(t["subgroup"])
+        prev = t["group"]
+        pos += 1
+    y = np.array(y)
+    n = np.array([t["n"] for t in tax])
+    ax.barh(y, n, height=0.72, color=blue, edgecolor="white", linewidth=0.6)
+    for yy, v in zip(y, n):
+        ax.text(v + 2, yy, str(v), va="center", ha="left", fontsize=6.5)
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=6.5)
+    ax.set_ylim(y.max() + 0.7, -0.7)
+    ax.set_xlim(0, max(n) * 1.15)
+    ax.set_xlabel("proteins")
+    ax.tick_params(axis="y", length=0)
+    for sp in ("top", "right", "left"):
+        ax.spines[sp].set_visible(False)
+    # phylum names to the left of their subgroups
+    for g in tot:
+        ys = [yy for yy, t in zip(y, tax) if t["group"] == g]
+        ax.text(-0.42, (min(ys) + max(ys)) / 2, f"{g} ({tot[g]})", transform=ax.get_yaxis_transform(),
+                ha="right", va="center", fontsize=6.5, fontweight="bold")
+        if len(ys) > 1:
+            ax.plot([-0.4, -0.4], [min(ys) - 0.3, max(ys) + 0.3], transform=ax.get_yaxis_transform(),
+                    color="0.4", lw=0.6, clip_on=False)
+    panel_label(ax, "a", x=-0.95, y=1.0)
+    # (b) domains per protein: model vs UniProt DOMAIN features (same proteins)
+    model = {int(k): v for k, v in s["domains_per_protein"].items()}
+    uni = {}
+    for r in s["domains_vs_uniprot_features"]:
+        uni[r["uniprot"]] = uni.get(r["uniprot"], 0) + r["n"]
+    ks = sorted(set(model) | set(uni))
+    x = np.arange(len(ks))
+    w = 0.38
+    mv = np.array([model.get(k, 0) for k in ks])
+    uv = np.array([uni.get(k, 0) for k in ks])
+    bx.bar(x - w / 2 - 0.02, mv, w, color=blue, label="structure-based HMM ($E\\leq10^{-3}$)")
+    bx.bar(x + w / 2 + 0.02, uv, w, facecolor="white", edgecolor="0.25", linewidth=0.7,
+           label="UniProt BPTI/Kunitz DOMAIN features")
+    # value labels pushed outwards from the pair of bars so that neighbouring labels do not collide
+    for xx, v in zip(x - 0.08, mv):
+        if v:
+            bx.text(xx, v + 4, str(v), ha="right", va="bottom", fontsize=6)
+    for xx, v in zip(x + 0.08, uv):
+        if v:
+            bx.text(xx, v + 4, str(v), ha="left", va="bottom", fontsize=6, color="0.25")
+    bx.set_xticks(x)
+    bx.set_xticklabels([str(k) for k in ks])
+    bx.set_xlabel("Kunitz domains per protein")
+    bx.set_ylabel("proteins")
+    bx.set_ylim(0, max(mv.max(), uv.max()) * 1.38)
+    for sp in ("top", "right"):
+        bx.spines[sp].set_visible(False)
+    bx.legend(loc="upper right", handlelength=1.2, borderaxespad=0.2)
+    panel_label(bx, "b", x=-0.2, y=1.0)
+    save(fig, out, "Figure5_swissprot")
 
 
 def main():
@@ -363,6 +445,8 @@ def main():
     figure2(a.processed, a.results, out)
     figure3(a.results, out)
     figure4(a.results, a.interpro, out)
+    if (Path(a.results) / "swissprot_scan" / "summary.json").exists():
+        figure5(a.results, out)
     print("figures written to", out)
 
 

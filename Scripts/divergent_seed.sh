@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Control experiment (report Sections 2.8 and 3.6): does the alignment method matter when the
+# Control experiment (report Sections 2.10 and 3.7): does the alignment method matter when the
 # seed set contains a structurally divergent chain?
 #
 # Both HMMs are rebuilt from the 11 chains of PDBeFold run 1 (the 10 seeds plus the tick
